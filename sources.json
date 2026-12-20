@@ -1,12 +1,148 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T14:36:09.311Z",
+  "generatedAt": "2026-12-20T16:40:33.313Z",
   "repository": {
     "name": "我的云流自建影视仓库",
     "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
     "author": "AYEmoon777"
   },
   "sources": [
+    {
+      "name": "低端影视",
+      "internalName": "DdysProvider",
+      "mainUrl": "https://ddys.run",
+      "language": "zh",
+      "cmsType": "MacCMS / 苹果CMS",
+      "tvTypes": [
+        "Movie",
+        "TvSeries",
+        "Anime",
+        "Cartoon",
+        "AsianDrama"
+      ],
+      "searchUrlTemplate": "/video/{slug}.html",
+      "categories": [
+        {
+          "name": "电影",
+          "path": "/category/dianying.html",
+          "tvType": "Movie"
+        },
+        {
+          "name": "剧集",
+          "path": "/category/juji.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "动漫",
+          "path": "/category/dongman.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "最新专题",
+          "path": "/list/dongman-----------.html",
+          "tvType": "Anime"
+        }
+      ],
+      "selectors": {
+        "listItem": ".stui-vodlist__box, .myui-vodlist__box, .vodlist_item, .fed-list-item",
+        "title": ".title a, .stui-vodlist__title a, .myui-vodlist__title a, a[title]",
+        "link": "a[href]",
+        "poster": ".lazyload, img",
+        "posterAttr": "data-original",
+        "badge": ".pic-text, .pic-tag, .fed-list-remarks",
+        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": false,
+        "iframeHosts": [],
+        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+      },
+      "extractionStrategy": "HTML 源码 DOM 选择器提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "verifiedQuery": "蜘蛛侠",
+        "verifiedCount": 2,
+        "slugDetailPattern": "/video/{slug}.html",
+        "rssFeedPath": "/rss.xml",
+        "mode": "slug-direct",
+        "fallbackTemplates": [
+          "/search/{query}-------------.html",
+          "/search/-------------.html",
+          "/search/-------------.html?wd={query}",
+          "/search/{query}-----.html",
+          "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
+          "/api.php/provide/vod/?ac=detail&wd={query}"
+        ]
+      }
+    },
+    {
+      "name": "洛雪TV",
+      "internalName": "TvProvider",
+      "mainUrl": "https://tv.lxyy.club",
+      "language": "zh",
+      "cmsType": "聚合代理 API (Proxy JSON)",
+      "tvTypes": [
+        "Movie",
+        "TvSeries",
+        "Anime",
+        "Documentary",
+        "AsianDrama",
+        "Cartoon",
+        "Others",
+        "Live"
+      ],
+      "searchUrlTemplate": "/api/proxy.php?action=search&wd={query}",
+      "categories": [
+        {
+          "name": "最新更新",
+          "path": "/",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": "article, .video-item, .movie-card",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [
+          "jimaoys99.com"
+        ],
+        "playerPattern": "Iframe 嵌套播放器 (jimaoys99.com)"
+      },
+      "apiEndpoint": "/api/proxy.php",
+      "requiresWebView": true,
+      "extractionStrategy": "脚本内置聚合代理 API 嗅探",
+      "searchConfig": {
+        "method": "GET",
+        "paramName": "wd",
+        "responseType": "json",
+        "verified": true,
+        "verifiedQuery": "蜘蛛侠",
+        "verifiedCount": 30,
+        "detailUrlPattern": "/api/proxy.php?action=detail&source={source}&id={id}",
+        "mode": "proxy-api",
+        "fallbackTemplates": [
+          "/search?q={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}",
+          "/search/{query}.html",
+          "/search.html?wd={query}"
+        ]
+      }
+    },
     {
       "name": "蛋蛋鸭",
       "internalName": "KankanyaProvider",
@@ -18,7 +154,7 @@
         "TvSeries",
         "Anime"
       ],
-      "searchUrlTemplate": "/search/-------------.html?wd={query}",
+      "searchUrlTemplate": "/search/-------------.html",
       "categories": [
         {
           "name": "电影",
@@ -64,80 +200,92 @@
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
-        "method": "GET",
+        "method": "POST",
         "paramName": "wd",
         "responseType": "html",
         "verified": true,
         "detailUrlPattern": "/detail/{id}.html",
         "listItemSelector": ".module-card-item",
-        "verifiedQuery": "沙丘",
-        "verifiedCount": 14,
+        "verifiedQuery": "弗兰肯斯",
+        "verifiedCount": 9,
+        "mode": "standard",
         "fallbackTemplates": [
+          "/search/-------------.html?wd={query}",
+          "/search/{query}-------------.html",
+          "/search/{query}-----.html",
           "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
           "/api.php/provide/vod/?ac=detail&wd={query}",
-          "/vodsearch/{query}-------------.html",
-          "/index.php/vod/search.html?wd={query}",
-          "/index.php/vod/search/wd/{query}.html",
-          "/vodsearch/-------------.html?wd={query}"
+          "/vodsearch/{query}-------------.html"
         ]
       }
     },
     {
-      "name": "低端影视",
-      "internalName": "DdysProvider",
-      "mainUrl": "https://ddys.run",
+      "name": "奈飞工厂",
+      "internalName": "NetflixgcProvider",
+      "mainUrl": "https://www.netflixgc.com",
       "language": "zh",
       "cmsType": "MacCMS / 苹果CMS",
       "tvTypes": [
         "Movie",
         "TvSeries",
+        "Documentary",
+        "AsianDrama",
+        "Cartoon",
+        "Live",
+        "Others",
         "Anime"
       ],
-      "searchUrlTemplate": "/search/-------------.html?wd={query}",
+      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
       "categories": [
         {
           "name": "电影",
-          "path": "/category/dianying.html",
+          "path": "/vodshow/1-----------.html",
           "tvType": "Movie"
         },
         {
-          "name": "剧集",
-          "path": "/category/juji.html",
+          "name": "连续剧",
+          "path": "/vodshow/2-----------.html",
           "tvType": "TvSeries"
         },
         {
-          "name": "动漫",
-          "path": "/category/dongman.html",
-          "tvType": "Anime"
-        },
-        {
-          "name": "最新专题",
-          "path": "/list/dongman-----------.html",
-          "tvType": "Anime"
+          "name": "纪录片",
+          "path": "/vodshow/24-----------.html",
+          "tvType": "Documentary"
         }
       ],
       "selectors": {
-        "listItem": ".stui-vodlist__box, .myui-vodlist__box, .vodlist_item, .fed-list-item",
-        "title": ".title a, .stui-vodlist__title a, .myui-vodlist__title a, a[title]",
+        "listItem": ".hl-list-item, .public-list-box, .pack-ykpack",
+        "title": ".hl-item-title a, .public-list-subtitle, .pack-title a, a[title]",
         "link": "a[href]",
-        "poster": ".lazyload, img",
-        "posterAttr": "data-original",
-        "badge": ".pic-text, .pic-tag, .fed-list-remarks",
-        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "poster": ".hl-lazy, .lazy, img",
+        "posterAttr": "data-src",
+        "badge": ".hl-pic-text, .public-list-prb, .pack-prb",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
         "playerIframe": "iframe[src], video source[src]"
       },
       "streamHints": {
         "hasM3u8": false,
-        "hasMp4": false,
+        "hasMp4": true,
         "iframeHosts": [],
-        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+        "playerPattern": "HTML5 <video> MP4 源标签提取"
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
-        "method": "POST",
-        "paramName": "wd",
-        "responseType": "html",
-        "verified": false
+        "method": "GET",
+        "responseType": "json",
+        "verified": true,
+        "detailUrlPattern": "/voddetail/{id}.html",
+        "verifiedQuery": "弗兰肯斯",
+        "verifiedCount": 15,
+        "mode": "standard",
+        "fallbackTemplates": [
+          "/vodsearch/{query}-------------.html",
+          "/vodsearch/-------------.html?wd={query}",
+          "/vodsearch/{query}-----.html",
+          "/api.php/provide/vod/?ac=detail&wd={query}",
+          "/search/{query}-------------.html",
+          "/vodsearch/{query}------------.html"
+        ]
       }
     }
   ]
