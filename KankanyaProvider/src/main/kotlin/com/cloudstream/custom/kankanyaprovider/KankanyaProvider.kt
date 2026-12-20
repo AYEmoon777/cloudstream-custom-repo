@@ -12,18 +12,18 @@ import java.net.URLEncoder
 
 /**
  * Auto-generated CloudStream 3 MainAPI Provider (Multi-Stage Resilient Resolver)
- * Target: https://www.kankanya.pro
+ * Target: https://kankanya.pro
  * CMS Fingerprint: MacCMS / 苹果CMS
  * Strategy: HTML 源码 DOM 选择器提取
  * Author: AYEmoon777
  */
 class KankanyaProvider : MainAPI() {
-    override var mainUrl = "https://www.kankanya.pro"
+    override var mainUrl = "https://kankanya.pro"
     override var name = "蛋蛋鸭"
     override var lang = "zh"
     override val hasMainPage = true
     override val hasQuickSearch = false
-    override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries, TvType.Anime)
+    override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries, TvType.Anime, TvType.AsianDrama, TvType.Cartoon, TvType.Documentary, TvType.Others)
 
     private val defaultHeaders = mapOf(
         "User-Agent" to "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
@@ -67,7 +67,9 @@ class KankanyaProvider : MainAPI() {
         "/type/1.html" to "电影",
         "/type/2.html" to "剧集",
         "/type/3.html" to "综艺",
-        "/type/4.html" to "动漫"
+        "/type/4.html" to "动漫",
+        "/label/new.html" to "今日更新",
+        "/label/hot.html" to "热榜RANKING"
     )
 
     private fun extractCardsFromDocument(document: Document): List<SearchResponse> {
