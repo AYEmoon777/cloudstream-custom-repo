@@ -43,6 +43,7 @@ jobs:
 
       - name: Build .cs3 plugins and plugins.json
         run: |
+          set -euo pipefail
           gradle make makePluginsJson --no-daemon --stacktrace
           mkdir -p ./builds
           find . -path "*/build/*.cs3" -exec cp -f {} ./builds/ \;
@@ -54,6 +55,15 @@ jobs:
           cp -f repo.json ./builds/repo.json 2>/dev/null || true
           echo "Generated build artifacts:"
           ls -la ./builds
+          CS3_COUNT=$(find ./builds -maxdepth 1 -name "*.cs3" | wc -l)
+          if [ "$CS3_COUNT" -eq 0 ]; then
+            echo "ERROR: No .cs3 plugin binaries were generated."
+            exit 1
+          fi
+          if [ ! -f "./builds/plugins.json" ]; then
+            echo "ERROR: plugins.json was not generated."
+            exit 1
+          fi
 
       - name: Publish .cs3 & plugins.json to builds branch
         uses: peaceiris/actions-gh-pages@v4
