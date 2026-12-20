@@ -9,7 +9,7 @@
 - **一键唤起深链**：
   `cloudstreamrepo://https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/main/repo.json`
 - **plugins.json 插件索引**（由 GitHub Actions 编译发布至 `builds` 分支）：
-  `https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/main/plugins.json`
+  `https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/plugins.json`
 - **GitHub Actions 编译状态**：
   https://github.com/AYEmoon777/cloudstream-custom-repo/actions
 
