@@ -1,9 +1,29 @@
 [
   {
+    "iconUrl": "https://www.italkbbtv.com/favicon.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 17340,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "TvSeries",
+      "Movie"
+    ],
+    "version": 1,
+    "internalName": "ItalkbbtvProvider",
+    "description": "ITalkBB TV面向海外华人，提供华语电视剧、电影、综艺及中文电视直播。可经网站或追剧App浏览节目，按题材找好剧，亦可查看短剧及北美新闻内容。",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/ItalkbbtvProvider.cs3",
+    "name": "海外华人影视网站"
+  },
+  {
     "iconUrl": "https://kankanya.pro/mxtheme/images/favicon.png",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 18600,
+    "fileSize": 18180,
     "status": 1,
     "language": "zh",
     "authors": [
@@ -12,38 +32,12 @@
     "tvTypes": [
       "Movie",
       "TvSeries",
-      "Anime",
-      "AsianDrama",
-      "Cartoon",
-      "Documentary",
-      "Others",
-      "Live"
+      "Anime"
     ],
     "version": 1,
     "internalName": "KankanyaProvider",
     "description": "蛋蛋鸭提供最新最快的视频分享数据",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KankanyaProvider.cs3",
     "name": "蛋蛋鸭"
-  },
-  {
-    "iconUrl": "https://www.italkbbtv.com/favicon.ico",
-    "apiVersion": 1,
-    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 16500,
-    "status": 1,
-    "language": "zh",
-    "authors": [
-      "AYEmoon777"
-    ],
-    "tvTypes": [
-      "TvSeries",
-      "Movie",
-      "Live"
-    ],
-    "version": 1,
-    "internalName": "CloseThisDialogProvider",
-    "description": "ITalkBB TV面向海外华人，提供华语电视剧、电影、综艺及中文电视直播。可经网站或追剧App浏览节目，按题材找好剧，亦可查看短剧及北美新闻内容。",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/CloseThisDialogProvider.cs3",
-    "name": "Close this dialog"
   }
 ]
