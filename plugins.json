@@ -1,22 +1,23 @@
 [
   {
-    "iconUrl": "https://www.yuny.app/favicon.ico",
+    "iconUrl": "https://www.kankanya.me/mxtheme/images/favicon.png",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 15220,
-    "status": 3,
+    "fileSize": 17760,
+    "status": 1,
     "language": "zh",
     "authors": [
       "AYEmoon777"
     ],
     "tvTypes": [
       "Movie",
-      "TvSeries"
+      "TvSeries",
+      "Anime"
     ],
     "version": 1,
-    "internalName": "YunyAppProvider",
-    "description": "yuny.app 自动提取影视源配置",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/YunyAppProvider.cs3",
-    "name": "yuny.app"
+    "internalName": "KankanyaProvider",
+    "description": "看看鸭",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KankanyaProvider.cs3",
+    "name": "看看鸭"
   }
 ]
