@@ -16,12 +16,32 @@
       "AsianDrama",
       "Cartoon",
       "Documentary",
-      "Others"
+      "Others",
+      "Live"
     ],
     "version": 1,
     "internalName": "KankanyaProvider",
     "description": "蛋蛋鸭提供最新最快的视频分享数据",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KankanyaProvider.cs3",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/main/KankanyaProvider.cs3",
     "name": "蛋蛋鸭"
+  },
+  {
+    "iconUrl": "https://www.italkbbtv.com/favicon.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 16500,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "TvSeries"
+    ],
+    "version": 1,
+    "internalName": "CloseThisDialogProvider",
+    "description": "想在线上看剧？iTalkBB TV提供华语热播电视剧分类，涵盖陆剧、古装及都市等题材。可按剧名和剧情选择热门电视剧，查找免费线上看节目内容。",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/main/CloseThisDialogProvider.cs3",
+    "name": "Close this dialog"
   }
 ]
