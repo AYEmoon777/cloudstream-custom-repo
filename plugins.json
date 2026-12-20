@@ -22,7 +22,7 @@
     "version": 1,
     "internalName": "KankanyaProvider",
     "description": "蛋蛋鸭提供最新最快的视频分享数据",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/main/KankanyaProvider.cs3",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KankanyaProvider.cs3",
     "name": "蛋蛋鸭"
   },
   {
@@ -36,12 +36,14 @@
       "AYEmoon777"
     ],
     "tvTypes": [
-      "TvSeries"
+      "TvSeries",
+      "Movie",
+      "Live"
     ],
     "version": 1,
     "internalName": "CloseThisDialogProvider",
-    "description": "想在线上看剧？iTalkBB TV提供华语热播电视剧分类，涵盖陆剧、古装及都市等题材。可按剧名和剧情选择热门电视剧，查找免费线上看节目内容。",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/main/CloseThisDialogProvider.cs3",
+    "description": "ITalkBB TV面向海外华人，提供华语电视剧、电影、综艺及中文电视直播。可经网站或追剧App浏览节目，按题材找好剧，亦可查看短剧及北美新闻内容。",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/CloseThisDialogProvider.cs3",
     "name": "Close this dialog"
   }
 ]
