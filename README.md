@@ -20,4 +20,4 @@
 
 ## 已包含站点 (1)
 
-- **yuny.app** (`YunyAppProvider`) — https://www.yuny.app
+- **看看鸭** (`KankanyaProvider`) — https://www.kankanya.me
