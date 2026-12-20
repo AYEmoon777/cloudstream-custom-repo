@@ -20,4 +20,4 @@
 
 ## 已包含站点 (1)
 
-- **蛋蛋鸭** (`KankanyaProvider`) — https://www.kankanya.pro
+- **蛋蛋鸭** (`KankanyaProvider`) — https://kankanya.pro
