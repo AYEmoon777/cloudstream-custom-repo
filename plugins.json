@@ -1,9 +1,9 @@
 [
   {
-    "iconUrl": "https://www.kankanya.pro/mxtheme/images/favicon.png",
+    "iconUrl": "https://kankanya.pro/mxtheme/images/favicon.png",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 17760,
+    "fileSize": 18600,
     "status": 1,
     "language": "zh",
     "authors": [
@@ -12,7 +12,11 @@
     "tvTypes": [
       "Movie",
       "TvSeries",
-      "Anime"
+      "Anime",
+      "AsianDrama",
+      "Cartoon",
+      "Documentary",
+      "Others"
     ],
     "version": 1,
     "internalName": "KankanyaProvider",
