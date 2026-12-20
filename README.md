@@ -22,5 +22,5 @@
 
 - **低端影视** (`DdysProvider`) — https://ddys.run
 - **洛雪TV** (`TvProvider`) — https://tv.lxyy.club
-- **蛋蛋鸭** (`KankanyaProvider`) — https://kankanya.pro
 - **奈飞工厂** (`NetflixgcProvider`) — https://www.netflixgc.com
+- **蛋蛋鸭** (`KankanyaProvider`) — https://kankanya.pro
