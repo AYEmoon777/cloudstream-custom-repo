@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T05:41:03.546Z",
+  "repository": {
+    "name": "我的云流自建影视仓库",
+    "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
+    "author": "AYEmoon777"
+  },
+  "sources": [
+    {
+      "name": "yuny.app",
+      "internalName": "YunyAppProvider",
+      "mainUrl": "https://www.yuny.app",
+      "language": "zh",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Movie",
+        "TvSeries"
+      ],
+      "searchUrlTemplate": "/search?q={query}",
+      "categories": [
+        {
+          "name": "最新更新",
+          "path": "/",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": "article, .video-item, .movie-card",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": false,
+        "iframeHosts": [],
+        "playerPattern": "通用 HTML5 / Iframe 嗅探"
+      },
+      "requiresWebView": true,
+      "extractionStrategy": "HTML 源码 + WebViewResolver 嗅探兜底"
+    }
+  ]
+}
