@@ -20,5 +20,5 @@
 
 ## 已包含站点 (2)
 
+- **海外华人影视网站** (`ItalkbbtvProvider`) — https://www.italkbbtv.com
 - **蛋蛋鸭** (`KankanyaProvider`) — https://kankanya.pro
-- **Close this dialog** (`CloseThisDialogProvider`) — https://www.italkbbtv.com
