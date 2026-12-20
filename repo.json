@@ -1,0 +1,8 @@
+{
+  "name": "我的云流自建影视仓库",
+  "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/plugins.json"
+  ]
+}
