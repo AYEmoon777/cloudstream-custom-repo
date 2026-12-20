@@ -1,12 +1,62 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T11:04:31.846Z",
+  "generatedAt": "2026-12-20T12:05:20.798Z",
   "repository": {
     "name": "我的云流自建影视仓库",
     "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
     "author": "AYEmoon777"
   },
   "sources": [
+    {
+      "name": "海外华人影视网站",
+      "internalName": "ItalkbbtvProvider",
+      "mainUrl": "https://www.italkbbtv.com",
+      "language": "zh",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "TvSeries",
+        "Movie"
+      ],
+      "searchUrlTemplate": "/search?q={query}",
+      "categories": [
+        {
+          "name": "电视剧",
+          "path": "/drama/62c670dc1dca2d424404499c",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "综艺",
+          "path": "/variety/62ce7417c7daaa4a5d3fea14",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "电影",
+          "path": "/movie/62ac4ef36e0b5a13ed291544",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": "div",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": true,
+        "iframeHosts": [
+          "www.italkbbtv.com",
+          "accounts.google.com",
+          "cm.g.doubleclick.net"
+        ],
+        "playerPattern": "Iframe 嵌套播放器 (www.italkbbtv.com, accounts.google.com)"
+      },
+      "extractionStrategy": "HTML 源码 DOM 选择器提取"
+    },
     {
       "name": "蛋蛋鸭",
       "internalName": "KankanyaProvider",
@@ -16,12 +66,7 @@
       "tvTypes": [
         "Movie",
         "TvSeries",
-        "Anime",
-        "AsianDrama",
-        "Cartoon",
-        "Documentary",
-        "Others",
-        "Live"
+        "Anime"
       ],
       "searchUrlTemplate": "/search/-------------.html?wd={query}",
       "categories": [
@@ -46,11 +91,6 @@
           "tvType": "Anime"
         },
         {
-          "name": "今日更新",
-          "path": "/label/new.html",
-          "tvType": "Others"
-        },
-        {
           "name": "热榜RANKING",
           "path": "/label/hot.html",
           "tvType": "Others"
@@ -71,47 +111,6 @@
         "hasMp4": false,
         "iframeHosts": [],
         "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
-      },
-      "extractionStrategy": "HTML 源码 DOM 选择器提取"
-    },
-    {
-      "name": "Close this dialog",
-      "internalName": "CloseThisDialogProvider",
-      "mainUrl": "https://www.italkbbtv.com",
-      "language": "zh",
-      "cmsType": "通用视频站",
-      "tvTypes": [
-        "TvSeries",
-        "Movie",
-        "Live"
-      ],
-      "searchUrlTemplate": "/search?q={query}",
-      "categories": [
-        {
-          "name": "最新更新",
-          "path": "/",
-          "tvType": "Movie"
-        }
-      ],
-      "selectors": {
-        "listItem": "div",
-        "title": "h3, h2, .title, a[title]",
-        "link": "a[href]",
-        "poster": "img",
-        "posterAttr": "src",
-        "badge": ".badge, .quality, .note",
-        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
-        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
-      },
-      "streamHints": {
-        "hasM3u8": false,
-        "hasMp4": true,
-        "iframeHosts": [
-          "www.italkbbtv.com",
-          "accounts.google.com",
-          "cm.g.doubleclick.net"
-        ],
-        "playerPattern": "Iframe 嵌套播放器 (www.italkbbtv.com, accounts.google.com)"
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取"
     }
