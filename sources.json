@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T16:40:33.313Z",
+  "generatedAt": "2026-12-20T18:04:55.583Z",
   "repository": {
     "name": "我的云流自建影视仓库",
     "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
@@ -87,13 +87,7 @@
       "cmsType": "聚合代理 API (Proxy JSON)",
       "tvTypes": [
         "Movie",
-        "TvSeries",
-        "Anime",
-        "Documentary",
-        "AsianDrama",
-        "Cartoon",
-        "Others",
-        "Live"
+        "TvSeries"
       ],
       "searchUrlTemplate": "/api/proxy.php?action=search&wd={query}",
       "categories": [
@@ -130,16 +124,80 @@
         "responseType": "json",
         "verified": true,
         "verifiedQuery": "蜘蛛侠",
-        "verifiedCount": 30,
+        "verifiedCount": 60,
         "detailUrlPattern": "/api/proxy.php?action=detail&source={source}&id={id}",
         "mode": "proxy-api",
         "fallbackTemplates": [
           "/search?q={query}",
+          "/?wd={query}",
           "/search?wd={query}",
           "/search?keyword={query}",
           "/search/{query}",
-          "/search/{query}.html",
-          "/search.html?wd={query}"
+          "/search/{query}.html"
+        ]
+      }
+    },
+    {
+      "name": "奈飞工厂",
+      "internalName": "NetflixgcProvider",
+      "mainUrl": "https://www.netflixgc.com",
+      "language": "zh",
+      "cmsType": "MacCMS / 苹果CMS",
+      "tvTypes": [
+        "Movie",
+        "TvSeries",
+        "Documentary"
+      ],
+      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
+      "categories": [
+        {
+          "name": "电影",
+          "path": "/vodshow/1-----------.html",
+          "tvType": "Movie"
+        },
+        {
+          "name": "连续剧",
+          "path": "/vodshow/2-----------.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "纪录片",
+          "path": "/vodshow/24-----------.html",
+          "tvType": "Documentary"
+        }
+      ],
+      "selectors": {
+        "listItem": ".hl-list-item, .public-list-box, .pack-ykpack",
+        "title": ".hl-item-title a, .public-list-subtitle, .pack-title a, a[title]",
+        "link": "a[href]",
+        "poster": ".hl-lazy, .lazy, img",
+        "posterAttr": "data-src",
+        "badge": ".hl-pic-text, .public-list-prb, .pack-prb",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "HTML5 <video> MP4 源标签提取"
+      },
+      "extractionStrategy": "HTML 源码 DOM 选择器提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "json",
+        "verified": true,
+        "detailUrlPattern": "/voddetail/{id}.html",
+        "verifiedQuery": "蜘蛛侠",
+        "verifiedCount": 20,
+        "mode": "standard",
+        "fallbackTemplates": [
+          "/vodsearch/{query}-------------.html",
+          "/vodsearch/-------------.html?wd={query}",
+          "/vodsearch/{query}-----.html",
+          "/api.php/provide/vod/?ac=detail&wd={query}",
+          "/search/{query}-------------.html",
+          "/vodsearch/{query}------------.html"
         ]
       }
     },
@@ -154,7 +212,7 @@
         "TvSeries",
         "Anime"
       ],
-      "searchUrlTemplate": "/search/-------------.html",
+      "searchUrlTemplate": "/search/{query}-------------.html",
       "categories": [
         {
           "name": "电影",
@@ -200,90 +258,21 @@
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
-        "method": "POST",
+        "method": "GET",
         "paramName": "wd",
         "responseType": "html",
         "verified": true,
         "detailUrlPattern": "/detail/{id}.html",
         "listItemSelector": ".module-card-item",
-        "verifiedQuery": "弗兰肯斯",
-        "verifiedCount": 9,
+        "verifiedQuery": "奥本海默",
+        "verifiedCount": 2,
         "mode": "standard",
         "fallbackTemplates": [
           "/search/-------------.html?wd={query}",
-          "/search/{query}-------------.html",
           "/search/{query}-----.html",
           "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
           "/api.php/provide/vod/?ac=detail&wd={query}",
-          "/vodsearch/{query}-------------.html"
-        ]
-      }
-    },
-    {
-      "name": "奈飞工厂",
-      "internalName": "NetflixgcProvider",
-      "mainUrl": "https://www.netflixgc.com",
-      "language": "zh",
-      "cmsType": "MacCMS / 苹果CMS",
-      "tvTypes": [
-        "Movie",
-        "TvSeries",
-        "Documentary",
-        "AsianDrama",
-        "Cartoon",
-        "Live",
-        "Others",
-        "Anime"
-      ],
-      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
-      "categories": [
-        {
-          "name": "电影",
-          "path": "/vodshow/1-----------.html",
-          "tvType": "Movie"
-        },
-        {
-          "name": "连续剧",
-          "path": "/vodshow/2-----------.html",
-          "tvType": "TvSeries"
-        },
-        {
-          "name": "纪录片",
-          "path": "/vodshow/24-----------.html",
-          "tvType": "Documentary"
-        }
-      ],
-      "selectors": {
-        "listItem": ".hl-list-item, .public-list-box, .pack-ykpack",
-        "title": ".hl-item-title a, .public-list-subtitle, .pack-title a, a[title]",
-        "link": "a[href]",
-        "poster": ".hl-lazy, .lazy, img",
-        "posterAttr": "data-src",
-        "badge": ".hl-pic-text, .public-list-prb, .pack-prb",
-        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
-        "playerIframe": "iframe[src], video source[src]"
-      },
-      "streamHints": {
-        "hasM3u8": false,
-        "hasMp4": true,
-        "iframeHosts": [],
-        "playerPattern": "HTML5 <video> MP4 源标签提取"
-      },
-      "extractionStrategy": "HTML 源码 DOM 选择器提取",
-      "searchConfig": {
-        "method": "GET",
-        "responseType": "json",
-        "verified": true,
-        "detailUrlPattern": "/voddetail/{id}.html",
-        "verifiedQuery": "弗兰肯斯",
-        "verifiedCount": 15,
-        "mode": "standard",
-        "fallbackTemplates": [
           "/vodsearch/{query}-------------.html",
-          "/vodsearch/-------------.html?wd={query}",
-          "/vodsearch/{query}-----.html",
-          "/api.php/provide/vod/?ac=detail&wd={query}",
-          "/search/{query}-------------.html",
           "/vodsearch/{query}------------.html"
         ]
       }
