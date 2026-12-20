@@ -18,7 +18,9 @@
 本仓库已内置官方 CloudStream 3 Gradle 模板（`settings.gradle.kts`、`build.gradle.kts`、`gradle.properties`、`@CloudstreamPlugin` 入口及 `.github/workflows/build.yml`）。
 每次推送后，GitHub Actions 会自动编译出可安装的 `.cs3` 插件包与最新的 `plugins.json`，并发布到 `builds` 分支。等待 Actions 变为绿色后，即可在 CloudStream 安卓版中通过上方 `repo.json` 地址直接导入安装使用。
 
-## 已包含站点 (2)
+## 已包含站点 (4)
 
-- **蛋蛋鸭** (`KankanyaProvider`) — https://kankanya.pro
 - **低端影视** (`DdysProvider`) — https://ddys.run
+- **洛雪TV** (`TvProvider`) — https://tv.lxyy.club
+- **蛋蛋鸭** (`KankanyaProvider`) — https://kankanya.pro
+- **奈飞工厂** (`NetflixgcProvider`) — https://www.netflixgc.com
