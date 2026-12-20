@@ -34,19 +34,34 @@
     ],
     "tvTypes": [
       "Movie",
-      "TvSeries",
-      "Anime",
-      "Documentary",
-      "AsianDrama",
-      "Cartoon",
-      "Others",
-      "Live"
+      "TvSeries"
     ],
     "version": 1,
     "internalName": "TvProvider",
     "description": "洛雪TV 自动提取影视源配置",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/TvProvider.cs3",
     "name": "洛雪TV"
+  },
+  {
+    "iconUrl": "https://www.netflixgc.com/upload/site/20241029-1/708c271d0bbf43725b96fad94d0c1eb4.png",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 17340,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Documentary"
+    ],
+    "version": 1,
+    "internalName": "NetflixgcProvider",
+    "description": "一个致力于免费提供奈飞影剧动漫的流媒体播放平台",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/NetflixgcProvider.cs3",
+    "name": "奈飞工厂"
   },
   {
     "iconUrl": "https://kankanya.pro/mxtheme/images/favicon.png",
@@ -68,31 +83,5 @@
     "description": "蛋蛋鸭提供最新最快的视频分享数据",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KankanyaProvider.cs3",
     "name": "蛋蛋鸭"
-  },
-  {
-    "iconUrl": "https://www.netflixgc.com/upload/site/20241029-1/708c271d0bbf43725b96fad94d0c1eb4.png",
-    "apiVersion": 1,
-    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 17340,
-    "status": 1,
-    "language": "zh",
-    "authors": [
-      "AYEmoon777"
-    ],
-    "tvTypes": [
-      "Movie",
-      "TvSeries",
-      "Documentary",
-      "AsianDrama",
-      "Cartoon",
-      "Live",
-      "Others",
-      "Anime"
-    ],
-    "version": 1,
-    "internalName": "NetflixgcProvider",
-    "description": "一个致力于免费提供奈飞影剧动漫的流媒体播放平台",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/NetflixgcProvider.cs3",
-    "name": "奈飞工厂"
   }
 ]
