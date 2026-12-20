@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T08:29:19.429Z",
+  "generatedAt": "2026-12-20T09:49:21.714Z",
   "repository": {
     "name": "我的云流自建影视仓库",
     "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
@@ -8,9 +8,9 @@
   },
   "sources": [
     {
-      "name": "看看鸭",
+      "name": "蛋蛋鸭",
       "internalName": "KankanyaProvider",
-      "mainUrl": "https://www.kankanya.me",
+      "mainUrl": "https://www.kankanya.pro",
       "language": "zh",
       "cmsType": "MacCMS / 苹果CMS",
       "tvTypes": [
@@ -22,22 +22,22 @@
       "categories": [
         {
           "name": "电影",
-          "path": "/type/dianying.html",
+          "path": "/type/1.html",
           "tvType": "Movie"
         },
         {
           "name": "剧集",
-          "path": "/type/juji.html",
+          "path": "/type/2.html",
           "tvType": "TvSeries"
         },
         {
           "name": "综艺",
-          "path": "/type/zongyi.html",
+          "path": "/type/3.html",
           "tvType": "TvSeries"
         },
         {
           "name": "动漫",
-          "path": "/type/dongman.html",
+          "path": "/type/4.html",
           "tvType": "Anime"
         }
       ],
@@ -55,7 +55,7 @@
         "hasM3u8": false,
         "hasMp4": false,
         "iframeHosts": [],
-        "playerPattern": "通用 HTML5 / Iframe 嗅探"
+        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取"
     }
