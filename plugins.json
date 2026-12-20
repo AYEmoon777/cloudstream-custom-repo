@@ -1,5 +1,54 @@
 [
   {
+    "iconUrl": "https://ddys.run/template/dd/statics/img/favicon.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 17760,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime",
+      "Cartoon",
+      "AsianDrama"
+    ],
+    "version": 1,
+    "internalName": "DdysProvider",
+    "description": "超清在线视频",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/DdysProvider.cs3",
+    "name": "低端影视"
+  },
+  {
+    "iconUrl": "https://tv.lxyy.club/favicon.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 15220,
+    "status": 3,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime",
+      "Documentary",
+      "AsianDrama",
+      "Cartoon",
+      "Others",
+      "Live"
+    ],
+    "version": 1,
+    "internalName": "TvProvider",
+    "description": "洛雪TV 自动提取影视源配置",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/TvProvider.cs3",
+    "name": "洛雪TV"
+  },
+  {
     "iconUrl": "https://kankanya.pro/mxtheme/images/favicon.png",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
@@ -21,10 +70,10 @@
     "name": "蛋蛋鸭"
   },
   {
-    "iconUrl": "https://ddys.run/template/dd/statics/img/favicon.ico",
+    "iconUrl": "https://www.netflixgc.com/upload/site/20241029-1/708c271d0bbf43725b96fad94d0c1eb4.png",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 17760,
+    "fileSize": 17340,
     "status": 1,
     "language": "zh",
     "authors": [
@@ -33,12 +82,17 @@
     "tvTypes": [
       "Movie",
       "TvSeries",
+      "Documentary",
+      "AsianDrama",
+      "Cartoon",
+      "Live",
+      "Others",
       "Anime"
     ],
     "version": 1,
-    "internalName": "DdysProvider",
-    "description": "超清在线视频",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/DdysProvider.cs3",
-    "name": "低端影视"
+    "internalName": "NetflixgcProvider",
+    "description": "一个致力于免费提供奈飞影剧动漫的流媒体播放平台",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/NetflixgcProvider.cs3",
+    "name": "奈飞工厂"
   }
 ]
