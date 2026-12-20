@@ -1,5 +1,8 @@
 package com.cloudstream.custom.kankanyaprovider
 
+import android.annotation.SuppressLint
+import android.icu.text.Transliterator
+import android.os.Build
 import android.util.Base64
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.network.WebViewResolver
@@ -12,7 +15,7 @@ import java.net.URLDecoder
 import java.net.URLEncoder
 
 /**
- * Auto-generated CloudStream 3 MainAPI Provider (Verified Search + 6-Stage Playback Resolver)
+ * Auto-generated CloudStream 3 MainAPI Provider (Zero-CAPTCHA Search + 7-Stage Playback Resolver)
  * Target: https://kankanya.pro
  * CMS Fingerprint: MacCMS / 苹果CMS
  * Strategy: HTML 源码 DOM 选择器提取
@@ -26,6 +29,27 @@ class KankanyaProvider : MainAPI() {
     override val hasQuickSearch = true
     override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries, TvType.Anime)
 
+    private data class PageResult(
+        val url: String,
+        val text: String,
+        val document: Document
+    )
+
+    @Volatile
+    private var gateCookie: String = ""
+
+    @Volatile
+    private var cachedPlayerList: JSONObject? = null
+
+    @Volatile
+    private var cachedProxyHomeJson: String? = null
+
+    @Volatile
+    private var cachedProxyOfficialSources: Set<String>? = null
+
+    @Volatile
+    private var cachedProxyDirectSources: List<String>? = null
+
     private val defaultHeaders = mapOf(
         "User-Agent" to "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
         "Accept-Language" to "zh-CN,zh;q=0.9,en;q=0.8",
@@ -36,6 +60,49 @@ class KankanyaProvider : MainAPI() {
         "X-Requested-With" to "XMLHttpRequest",
         "Accept" to "application/json, text/javascript, */*; q=0.01"
     )
+
+    private fun buildRequestHeaders(extra: Map<String, String> = emptyMap()): Map<String, String> {
+        val merged = LinkedHashMap<String, String>(defaultHeaders)
+        val cookie = gateCookie.trim()
+        if (cookie.isNotBlank()) {
+            merged["Cookie"] = cookie
+        }
+        merged.putAll(extra)
+        return merged
+    }
+
+    private fun extractJsCookieGate(rawHtml: String): String? {
+        val html = rawHtml.trim()
+        if (html.isEmpty() || html.length > 25000 || html.startsWith("{") || html.startsWith("[")) return null
+        if (!Regex("""(?:请输入密码访问|password-container|checkPassword|访问密码|密码验证|accessPassword)""", RegexOption.IGNORE_CASE).containsMatchIn(html)) {
+            return null
+        }
+        Regex("""setCookie\s*\(\s*["']([A-Za-z0-9_.-]{1,40})["']\s*,\s*["']([A-Za-z0-9_.-]{1,80})["']""", RegexOption.IGNORE_CASE)
+            .find(html)?.let { m ->
+                return "${m.groupValues[1]}=${m.groupValues[2]}"
+            }
+        Regex("""document\.cookie\s*=\s*["']([A-Za-z0-9_.-]{1,40}=[A-Za-z0-9_.-]{1,80})(?:[;\s"']|$)""", RegexOption.IGNORE_CASE)
+            .find(html)?.let { m ->
+                return m.groupValues[1]
+            }
+        return null
+    }
+
+    private suspend fun safeGet(
+        url: String,
+        extraHeaders: Map<String, String> = emptyMap(),
+        timeout: Long = 10L
+    ): PageResult {
+        var resp = app.get(url, headers = buildRequestHeaders(extraHeaders), timeout = timeout)
+        var txt = resp.text
+        val discovered = extractJsCookieGate(txt)
+        if (discovered != null && !gateCookie.contains(discovered)) {
+            gateCookie = discovered
+            resp = app.get(url, headers = buildRequestHeaders(extraHeaders), timeout = timeout)
+            txt = resp.text
+        }
+        return PageResult(resp.url, txt, resp.document)
+    }
 
     private val cardFallbackSelectors = listOf(
         ".module-item",
@@ -121,6 +188,7 @@ class KankanyaProvider : MainAPI() {
         ".play-list a",
         "a[href*=\"/vodplay/\"]",
         "a[href*=\"/vod/play/\"]",
+        "a[href*=\"/player/\"]",
         "a[href*=\"/play/\"]",
         "a[href*=\"/watch/\"]"
     ).filter { it.isNotBlank() }.distinct()
@@ -451,11 +519,130 @@ class KankanyaProvider : MainAPI() {
         }
     }
 
+    private fun extractQueryParam(url: String, key: String): String? {
+        val raw = Regex("""[?&]$key=([^&#]+)""").find(url)?.groupValues?.getOrNull(1) ?: return null
+        return try {
+            URLDecoder.decode(raw, "UTF-8").trim()
+        } catch (_: Throwable) {
+            raw.trim()
+        }
+    }
+
+    private suspend fun ensureProxyConfigLoaded() {
+        if (cachedProxyOfficialSources != null && cachedProxyDirectSources != null) return
+        val official = mutableSetOf("qilin", "fy", "official")
+        val directPairs = mutableListOf<Pair<Int, String>>()
+        try {
+            val cfgUrl = fixUrl("/api/proxy.php?action=config")
+            val text = safeGet(cfgUrl, extraHeaders = ajaxHeaders, timeout = 8L).text.trim()
+            if (text.startsWith("{")) {
+                val root = JSONObject(text)
+                root.optString("official_source", "").trim().takeIf { it.isNotBlank() }?.let { official.add(it) }
+                val sourcesObj = root.optJSONObject("sources")
+                if (sourcesObj != null) {
+                    val keys = sourcesObj.keys()
+                    while (keys.hasNext()) {
+                        val srcKey = keys.next()
+                        val item = sourcesObj.optJSONObject(srcKey) ?: continue
+                        val srcName = item.optString("name", "")
+                        val fmt = item.optString("format", "").lowercase()
+                        val order = item.optInt("order", 99)
+                        val isOff = srcKey in official || srcName.contains("官采") || srcName.contains("官方源")
+                        if (isOff && fmt != "xml") {
+                            official.add(srcKey)
+                        } else {
+                            // Prefer 4k/360/dytt/ik/md before jl which can return 403 on some networks
+                            val penalty = if (srcKey.equals("jl", ignoreCase = true)) 50 else 0
+                            directPairs.add((order + penalty) to srcKey)
+                        }
+                    }
+                }
+            }
+        } catch (_: Throwable) {
+            // Fall back to default source classification
+        }
+        cachedProxyOfficialSources = official
+        cachedProxyDirectSources = directPairs.sortedBy { it.first }.map { it.second }.distinct()
+            .ifEmpty { listOf("mj", "360zy", "dytt", "ik", "md", "jl") }
+    }
+
+    private fun parseProxyHomeCategory(
+        rawJson: String,
+        categoryName: String,
+        homeSource: String
+    ): List<SearchResponse> {
+        val trimmed = rawJson.trim()
+        if (!trimmed.startsWith("{")) return emptyList()
+        return try {
+            val root = JSONObject(trimmed)
+            val categories = root.optJSONObject("categories") ?: return emptyList()
+            var arr = categories.optJSONArray(categoryName)
+            if (arr == null) {
+                val keys = categories.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    if (k.equals(categoryName, ignoreCase = true) || k.contains(categoryName)) {
+                        arr = categories.optJSONArray(k)
+                        break
+                    }
+                }
+            }
+            val list = mutableListOf<SearchResponse>()
+            fun collect(itemsArr: JSONArray?) {
+                if (itemsArr == null) return
+                for (i in 0 until itemsArr.length().coerceAtMost(40)) {
+                    val obj = itemsArr.optJSONObject(i) ?: continue
+                    val id = obj.optString("id", "").ifBlank { obj.optString("vod_id", "") }.trim()
+                    val title = obj.optString("name", "").ifBlank { obj.optString("vod_name", "") }.trim()
+                    if (id.isBlank() || title.isBlank()) continue
+                    val src = obj.optString("source", "").trim().ifBlank { homeSource }
+                    val detailUrl = fixUrl(
+                        "/api/proxy.php?action=detail&source=${URLEncoder.encode(src, "UTF-8")}&id=${URLEncoder.encode(id, "UTF-8")}&title=${URLEncoder.encode(title, "UTF-8")}"
+                    )
+                    val pic = obj.optString("pic", "").ifBlank { obj.optString("vod_pic", "") }.trim()
+                    val hint = listOf(categoryName, obj.optString("type", ""), obj.optString("remarks", ""), title).joinToString(" ")
+                    list.add(
+                        newMovieSearchResponse(title, detailUrl, inferTvTypeFromHint(hint)) {
+                            this.posterUrl = fixUrlNull(pic.ifBlank { null })
+                        }
+                    )
+                }
+            }
+            if (arr != null) {
+                collect(arr)
+            } else {
+                val keys = categories.keys()
+                while (keys.hasNext() && list.size < 30) {
+                    collect(categories.optJSONArray(keys.next()))
+                }
+            }
+            list.distinctBy { it.url }
+        } catch (_: Throwable) {
+            emptyList()
+        }
+    }
+
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val baseUrl = when {
             request.data.startsWith("http") -> request.data
             request.data.startsWith("/") -> "$mainUrl${request.data}"
             else -> "$mainUrl/${request.data}"
+        }
+        if (baseUrl.contains("proxy.php", ignoreCase = true) && baseUrl.contains("action=home", ignoreCase = true)) {
+            if (page > 1) return newHomePageResponse(request.name, emptyList(), hasNext = false)
+            val homeSource = extractQueryParam(baseUrl, "source")?.ifBlank { "qilin" } ?: "qilin"
+            val catName = extractQueryParam(baseUrl, "cat")?.ifBlank { request.name } ?: request.name
+            val rawJson = cachedProxyHomeJson ?: try {
+                val fetched = safeGet(baseUrl, extraHeaders = ajaxHeaders, timeout = 12L).text.trim()
+                if (fetched.startsWith("{")) {
+                    cachedProxyHomeJson = fetched
+                }
+                fetched
+            } catch (_: Throwable) {
+                ""
+            }
+            val items = parseProxyHomeCategory(rawJson, catName, homeSource)
+            return newHomePageResponse(request.name, items, hasNext = false)
         }
         val url = if (page <= 1) {
             baseUrl
@@ -464,7 +651,7 @@ class KankanyaProvider : MainAPI() {
             "$baseUrl${sep}page=$page"
         }
         val items = try {
-            val response = app.get(url, headers = defaultHeaders, timeout = 12L)
+            val response = safeGet(url, timeout = 12L)
             val rawText = response.text.trim()
             if (rawText.startsWith("{") || rawText.startsWith("[")) {
                 parseJsonSearchResults(rawText)
@@ -497,10 +684,10 @@ class KankanyaProvider : MainAPI() {
                 val h = a.attr("href")
                 var s = 1
                 if (Regex("""/(?:voddetail|vod/detail|detail)/""", RegexOption.IGNORE_CASE).containsMatchIn(h)) s += 6
-                else if (Regex("""/(?:vodplay|play|watch|movie|video|tv|series|anime)/""", RegexOption.IGNORE_CASE).containsMatchIn(h)) s += 3
+                else if (Regex("""/(?:vodplay|player|play|watch|movie|video|tv|series|anime)/""", RegexOption.IGNORE_CASE).containsMatchIn(h)) s += 3
                 val t = a.attr("title").trim()
                 if (t.isNotBlank() && !actionTitleNoiseRegex.matches(t)) s += 2
-                if (a.selectFirst("img") != null) s += 1
+                if (a.selectFirst("img") != null || a.hasAttr("data-original")) s += 1
                 s
             }
             ?: selectFirst("a[href]")
@@ -526,8 +713,12 @@ class KankanyaProvider : MainAPI() {
             .firstOrNull { it.isNotEmpty() && it.length <= 120 && !actionTitleNoiseRegex.matches(it) }
             ?: return null
 
-        val posterEl = selectFirst("img") ?: selectFirst("img")
-        val posterUrl = fixUrlNull(posterEl?.attr("data-original")?.ifBlank { posterEl.attr("data-src") }?.ifBlank { posterEl.attr("data-lazy-src") }?.ifBlank { posterEl.attr("src") })
+        val posterEl = selectFirst("img")
+            ?: selectFirst(".stui-vodlist__thumb, a.lazyload, img, [data-original]")
+        val posterRaw = (posterEl?.attr("data-original")?.ifBlank { posterEl.attr("data-src") }?.ifBlank { posterEl.attr("data-lazy-src") }?.ifBlank { posterEl.attr("src") })
+            ?.ifBlank { selectFirst(".stui-vodlist__thumb, a.lazyload, [data-original]")?.attr("data-original") }
+            ?.ifBlank { linkEl.attr("data-original") }
+        val posterUrl = fixUrlNull(posterRaw)
         val badgeText = selectFirst(".module-item-note, .pic-text, .pic-tag, .quality, .badge, .remarks")?.text().orEmpty()
         val tvType = inferTvTypeFromHint("$title $badgeText")
 
@@ -539,7 +730,7 @@ class KankanyaProvider : MainAPI() {
     private suspend fun trySearchMacCmsSuggest(encodedQuery: String): List<SearchResponse> {
         val url = "$mainUrl/index.php/ajax/suggest?mid=1&wd=$encodedQuery&limit=20"
         return try {
-            val text = app.get(url, headers = ajaxHeaders, timeout = 7L).text.trim()
+            val text = safeGet(url, extraHeaders = ajaxHeaders, timeout = 7L).text.trim()
             parseJsonSearchResults(text)
         } catch (_: Throwable) {
             emptyList()
@@ -564,7 +755,7 @@ class KankanyaProvider : MainAPI() {
         )
         for (apiUrl in variants) {
             try {
-                val text = app.get(apiUrl, headers = ajaxHeaders, timeout = 7L).text.trim()
+                val text = safeGet(apiUrl, extraHeaders = ajaxHeaders, timeout = 7L).text.trim()
                 val hits = parseJsonSearchResults(text)
                 if (hits.isNotEmpty()) return hits
             } catch (_: Throwable) {
@@ -581,7 +772,7 @@ class KankanyaProvider : MainAPI() {
         )
         for (apiUrl in urls) {
             try {
-                val text = app.get(apiUrl, headers = ajaxHeaders, timeout = 7L).text.trim()
+                val text = safeGet(apiUrl, extraHeaders = ajaxHeaders, timeout = 7L).text.trim()
                 val hits = parseJsonSearchResults(text)
                 if (hits.isNotEmpty()) return hits
             } catch (_: Throwable) {
@@ -594,14 +785,192 @@ class KankanyaProvider : MainAPI() {
     private fun isSearchCaptchaHtml(rawText: String): Boolean {
         if (rawText.startsWith("{") || rawText.startsWith("[")) return false
         return Regex(
-            """(?:/(?:index\.php/)?verify/index\.html|mac_verify|verify_img|search_verify|请输入验证码|搜索验证码|输入验证码|图形验证码|安全验证|人机验证|滑块验证|cf-turnstile|g-recaptcha|h-captcha|geetest)""",
+            """(?:/(?:index\.php/)?verify/index\.html|mac_verify|verify_img|search_verify|请输入验证码|搜索验证码|输入验证码|图形验证码|安全验证|系统安全验证|人机验证|滑块验证|cf-turnstile|g-recaptcha|h-captcha|geetest)""",
             RegexOption.IGNORE_CASE
         ).containsMatchIn(rawText)
     }
 
+    @SuppressLint("NewApi")
+    private fun toPinyinSlugs(rawQuery: String): List<String> {
+        val trimmed = rawQuery.trim()
+        if (trimmed.isBlank()) return emptyList()
+        val slugs = mutableListOf<String>()
+        fun push(s: String) {
+            val clean = s.lowercase()
+                .replace(Regex("""^[-_]+|[-_]+$"""), "")
+                .replace(Regex("""-{2,}"""), "-")
+            if (clean.length in 2..64 && Regex("""^[a-z0-9][a-z0-9_-]+$""").matches(clean) && clean !in slugs) {
+                slugs.add(clean)
+            }
+        }
+        val cnMap = mapOf(
+            '一' to "1", '二' to "2", '三' to "3", '四' to "4", '五' to "5",
+            '六' to "6", '七' to "7", '八' to "8", '九' to "9", '十' to "10"
+        )
+        val hasCjk = trimmed.any { it in '\u4e00'..'\u9fff' }
+        if (hasCjk) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return emptyList()
+            val transliterator = try {
+                Transliterator.getInstance("Han-Latin; NFD; [:Nonspacing Mark:] Remove; NFC")
+            } catch (_: Throwable) {
+                return emptyList()
+            }
+            fun hanToSlug(input: String): String {
+                return transliterator.transliterate(input)
+                    .lowercase()
+                    .replace(Regex("""[^a-z0-9]+"""), "")
+            }
+            val normSeason = Regex("""第([一二三四五六七八九十])[季部辑]""").replace(trimmed) { m ->
+                cnMap[m.groupValues[1].firstOrNull()] ?: m.groupValues[1]
+            }.let { s ->
+                Regex("""第(\d+)[季部辑]""").replace(s) { m -> m.groupValues[1] }
+            }
+            val primary = hanToSlug(normSeason)
+            push(primary)
+            if (normSeason != trimmed) {
+                push(hanToSlug(trimmed))
+            }
+            val lastChar = trimmed.lastOrNull()
+            if (trimmed.length >= 2 && lastChar != null && cnMap.containsKey(lastChar)) {
+                push(hanToSlug(trimmed.dropLast(1)) + cnMap[lastChar])
+            }
+            if (primary.isNotBlank() && !primary.last().isDigit()) {
+                push("${primary}2")
+                push("${primary}1")
+            }
+        } else {
+            val lower = trimmed.lowercase()
+            val joined = lower.replace(Regex("""[^a-z0-9]+"""), "")
+            val hyphen = lower.replace(Regex("""[^a-z0-9]+"""), "-").trim('-')
+            push(joined)
+            push(hyphen)
+            if (joined.isNotBlank() && !joined.last().isDigit()) {
+                push("${joined}2")
+            }
+        }
+        return slugs.take(4)
+    }
+
+    private fun parseDetailPageAsSearchResponse(page: PageResult, fallbackUrl: String): SearchResponse? {
+        val raw = page.text.trim()
+        if (raw.length < 400 || isSearchCaptchaHtml(raw)) return null
+        val doc = page.document
+        val htmlTitle = doc.selectFirst("title")?.text()?.replace(Regex("""\s+"""), " ")?.trim().orEmpty()
+        if (Regex("""^(?:404|error|not found|页面不存在|找不到页面|系统发生错误|出错了)""", RegexOption.IGNORE_CASE).containsMatchIn(htmlTitle)) {
+            return null
+        }
+        val hasDetailSignals =
+            doc.selectFirst("a[href*=\"/player/\"], a[href*=\"/vodplay/\"], a[href*=\"/play/\"], .stui-content__playlist, .module-play-list, .stui-content__detail, .module-info-heading") != null ||
+                Regex("""(?:详情介绍|主演|导演|立即播放|选集|player_aaaa)""").containsMatchIn(raw)
+        if (!hasDetailSignals) return null
+
+        fun cleanTitle(s: String): String = s
+            .replace(Regex("""\s+"""), " ")
+            .replace(Regex("""(?:详情介绍|剧情介绍|在线观看|免费观看|高清完整版|全集|迅雷下载|百度云|完整版).*$"""), "")
+            .replace(Regex("""\s*[-_|｜—–]\s*[^-_|｜—–]{1,30}$"""), "")
+            .trim()
+
+        val title = sequenceOf(
+            doc.selectFirst(".stui-content__detail h1, .module-info-heading h1, .hl-dc-title, .detail-info h1, h1.title")?.text(),
+            doc.selectFirst("meta[property=\"og:title\"]")?.attr("content"),
+            doc.selectFirst("main h1, article h1, h1")?.text(),
+            htmlTitle
+        )
+            .mapNotNull { it?.let(::cleanTitle) }
+            .firstOrNull { it.length in 1..100 && !actionTitleNoiseRegex.matches(it) }
+            ?: return null
+
+        val posterEl = doc.selectFirst(".stui-content__thumb img, .stui-content__thumb a[data-original], .module-info-poster img, .hl-item-thumb, .detail-pic img, img.lazyload, [data-original]")
+        val posterRaw = doc.selectFirst("meta[property=\"og:image\"]")?.attr("content")
+            ?.ifBlank { posterEl?.attr("data-original") }
+            ?.ifBlank { posterEl?.attr("data-src") }
+            ?.ifBlank { posterEl?.attr("data-lazy-src") }
+            ?.ifBlank { posterEl?.attr("src") }
+        val finalUrl = page.url.ifBlank { fallbackUrl }
+        val tvType = inferTvTypeFromHint(title)
+        return newMovieSearchResponse(title, finalUrl, tvType) {
+            this.posterUrl = fixUrlNull(posterRaw)
+        }
+    }
+
+    private suspend fun tryDirectSlugSearch(rawQuery: String): List<SearchResponse> {
+        val slugs = toPinyinSlugs(rawQuery)
+        if (slugs.isEmpty()) return emptyList()
+        val configuredPattern = ""
+        val pattern = if (configuredPattern.contains("{slug}")) configuredPattern else "/video/{slug}.html"
+        val results = mutableListOf<SearchResponse>()
+        val seen = mutableSetOf<String>()
+        for (slug in slugs) {
+            val targetUrl = fixUrl(pattern.replace("{slug}", slug))
+            try {
+                val page = safeGet(targetUrl, timeout = 6L)
+                val item = parseDetailPageAsSearchResponse(page, targetUrl)
+                if (item != null) {
+                    val key = item.url.trimEnd('/')
+                    if (key !in seen) {
+                        seen.add(key)
+                        results.add(item)
+                    }
+                }
+            } catch (_: Throwable) {
+                // slug does not exist on this site, try next variant
+            }
+        }
+        return rankSearchResults(results, rawQuery)
+    }
+
+    private suspend fun tryRssSearch(rawQuery: String): List<SearchResponse> {
+        val feeds = listOf("$mainUrl/rss.xml", "$mainUrl/index.php/rss/index/page/2.xml")
+        val results = mutableListOf<SearchResponse>()
+        val seen = mutableSetOf<String>()
+        val itemRegex = Regex("""<item\b[^>]*>([\s\S]*?)</item>""", RegexOption.IGNORE_CASE)
+        fun extractTag(block: String, tag: String): String {
+            val raw = Regex("""<$tag[^>]*>([\s\S]*?)</$tag>""", RegexOption.IGNORE_CASE)
+                .find(block)?.groupValues?.getOrNull(1).orEmpty()
+            return raw
+                .replace(Regex("""^<!\[CDATA\["""), "")
+                .replace(Regex("""\]\]>$"""), "")
+                .replace(Regex("<[^>]+>"), "")
+                .replace("&amp;", "&")
+                .replace("&quot;", "\"")
+                .replace(Regex("""\s+"""), " ")
+                .trim()
+        }
+        for (feedUrl in feeds) {
+            try {
+                val page = safeGet(feedUrl, timeout = 6L)
+                val xml = page.text.trim()
+                if (xml.isEmpty() || isSearchCaptchaHtml(xml) || !xml.contains("<item", ignoreCase = true)) continue
+                for (m in itemRegex.findAll(xml)) {
+                    val block = m.groupValues[1]
+                    val rawTitle = extractTag(block, "title")
+                    val rawLink = extractTag(block, "link")
+                    val rawAuthor = extractTag(block, "author")
+                    if (rawTitle.isBlank() || rawLink.isBlank()) continue
+                    if (!matchesQuery(rawTitle, rawQuery) && !matchesQuery(rawAuthor, rawQuery)) continue
+                    // Rewrite foreign mirror host (e.g. www.ddys.vip) to active mainUrl origin
+                    val pathOnly = Regex("""^https?://[^/]+""", RegexOption.IGNORE_CASE).replace(rawLink, "")
+                    val fullUrl = fixUrl(pathOnly.ifBlank { rawLink })
+                    val key = fullUrl.trimEnd('/')
+                    if (key in seen) continue
+                    seen.add(key)
+                    val cleanTitle = rawTitle.replace(Regex("""\s+(?:更新至.*|全\d+集|完结|HD.*|TC.*|蓝光.*)$"""), "").trim().ifBlank { rawTitle }
+                    results.add(
+                        newMovieSearchResponse(cleanTitle, fullUrl, inferTvTypeFromHint(rawTitle))
+                    )
+                    if (results.size >= 20) break
+                }
+                if (results.size >= 8) break
+            } catch (_: Throwable) {
+                // continue to next RSS page
+            }
+        }
+        return rankSearchResults(results, rawQuery)
+    }
+
     private suspend fun tryPostSearch(rawQuery: String, customEndpoint: String? = null): List<SearchResponse> {
         val postEndpoints = listOfNotNull(
-            customEndpoint?.takeIf { it.isNotBlank() }?.let { fixUrl(it.substringBefore("?")) },
+            customEndpoint?.takeIf { it.isNotBlank() && !it.contains("{slug}") }?.let { fixUrl(it.substringBefore("?")) },
             "$mainUrl/search/-------------.html",
             "$mainUrl/index.php/vod/search.html",
             "$mainUrl/search.php",
@@ -611,7 +980,7 @@ class KankanyaProvider : MainAPI() {
             try {
                 val response = app.post(
                     endpoint,
-                    headers = defaultHeaders,
+                    headers = buildRequestHeaders(),
                     timeout = 8L,
                     data = mapOf(
                         "wd" to rawQuery,
@@ -641,12 +1010,15 @@ class KankanyaProvider : MainAPI() {
     private suspend fun tryCatalogFilterSearch(rawQuery: String): List<SearchResponse> {
         val matched = mutableListOf<SearchResponse>()
         val seen = mutableSetOf<String>()
-        for (entry in mainPage.take(3)) {
-            val url = if (entry.data.startsWith("http")) entry.data else "$mainUrl${entry.data}"
+        val scanUrls = (listOf("$mainUrl/") + mainPage.take(4).map { entry ->
+            if (entry.data.startsWith("http")) entry.data else "$mainUrl${entry.data}"
+        }).distinct()
+        for (url in scanUrls) {
             try {
-                val response = app.get(url, headers = defaultHeaders, timeout = 6L)
-                val cards = extractCardsFromDocument(response.document, false)
-                    .ifEmpty { extractEmbeddedJsonSearchResults(response.document) }
+                val page = safeGet(url, timeout = 6L)
+                if (isSearchCaptchaHtml(page.text)) continue
+                val cards = extractCardsFromDocument(page.document, false)
+                    .ifEmpty { extractEmbeddedJsonSearchResults(page.document) }
                 for (item in cards) {
                     val key = item.url.trimEnd('/')
                     if (key !in seen && matchesQuery(item.name, rawQuery)) {
@@ -661,6 +1033,58 @@ class KankanyaProvider : MainAPI() {
         return matched
     }
 
+    private suspend fun trySearchProxyApi(rawQuery: String, encodedQuery: String): List<SearchResponse> {
+        ensureProxyConfigLoaded()
+        val officialSet = cachedProxyOfficialSources ?: setOf("qilin", "fy", "official")
+        val searchUrl = fixUrl("/api/proxy.php?action=search&wd=$encodedQuery")
+        return try {
+            val text = safeGet(searchUrl, extraHeaders = ajaxHeaders, timeout = 12L).text.trim()
+            if (!text.startsWith("{")) return emptyList()
+            val root = JSONObject(text)
+            val arr = root.optJSONArray("results") ?: return emptyList()
+            val scored = mutableListOf<Pair<Int, SearchResponse>>()
+            val seen = mutableSetOf<String>()
+            for (i in 0 until arr.length().coerceAtMost(80)) {
+                val obj = arr.optJSONObject(i) ?: continue
+                val id = obj.optString("id", "").trim()
+                val rawName = obj.optString("name", "").replace(Regex("""\s+"""), " ").trim()
+                val src = obj.optString("source", "").trim().ifBlank { "qilin" }
+                if (id.isBlank() || rawName.isBlank()) continue
+                val dedupKey = "$src:$id"
+                if (dedupKey in seen) continue
+                seen.add(dedupKey)
+
+                val srcName = obj.optString("source_name", "").trim()
+                val pic = obj.optString("pic", "").trim()
+                val typeStr = obj.optString("type", "").trim()
+                val remarks = obj.optString("remarks", "").trim()
+                val displayName = if (srcName.isNotBlank() && !rawName.contains(srcName)) {
+                    "$rawName [$srcName]"
+                } else {
+                    rawName
+                }
+                val detailUrl = fixUrl(
+                    "/api/proxy.php?action=detail&source=${URLEncoder.encode(src, "UTF-8")}&id=${URLEncoder.encode(id, "UTF-8")}&title=${URLEncoder.encode(rawName, "UTF-8")}"
+                )
+                val tvType = inferTvTypeFromHint("$typeStr $remarks $rawName")
+                val resp = newMovieSearchResponse(displayName, detailUrl, tvType) {
+                    this.posterUrl = fixUrlNull(pic.ifBlank { null })
+                }
+                val isOfficial = src in officialSet || srcName.contains("官采") || srcName.contains("官方源")
+                var score = 0
+                if (matchesQuery(rawName, rawQuery)) score += 1000
+                if (!isOfficial) {
+                    score += if (src.equals("jl", ignoreCase = true)) 160 else 220
+                }
+                if (pic.isNotBlank()) score += 20
+                scored.add(score to resp)
+            }
+            scored.sortedByDescending { it.first }.map { it.second }.take(35)
+        } catch (_: Throwable) {
+            emptyList()
+        }
+    }
+
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
     override suspend fun search(query: String): List<SearchResponse> {
@@ -668,8 +1092,25 @@ class KankanyaProvider : MainAPI() {
         if (trimmed.isBlank()) return emptyList()
         val encoded = URLEncoder.encode(trimmed, "UTF-8")
         var fallbackResults: List<SearchResponse> = emptyList()
+        var captchaHit = false
 
-        // Stage 0: Fast CAPTCHA-free JSON APIs first for MacCMS / JSON-verified sites
+        val primarySearchMode = "standard"
+
+        // Stage 0p: Multi-source Proxy Aggregator JSON API (e.g. /api/proxy.php?action=search&wd=...)
+        if (primarySearchMode == "proxy-api" || "".contains("proxy.php", ignoreCase = true)) {
+            val proxyHits = trySearchProxyApi(trimmed, encoded)
+            if (proxyHits.isNotEmpty()) return proxyHits
+        }
+
+        // Stage 0a: If extraction verified zero-CAPTCHA direct pinyin/slug detail resolution, run it first!
+        if (primarySearchMode == "slug-direct") {
+            val slugHits = tryDirectSlugSearch(trimmed)
+            val rssHits = tryRssSearch(trimmed)
+            val combined = rankSearchResults(slugHits + rssHits, trimmed)
+            if (combined.isNotEmpty()) return combined
+        }
+
+        // Stage 0b: Fast CAPTCHA-free JSON APIs first for MacCMS / JSON-verified sites
         val primarySuggestHits = trySearchMacCmsSuggest(encoded)
         if (primarySuggestHits.isNotEmpty()) {
             val ranked = rankSearchResults(primarySuggestHits, trimmed)
@@ -683,29 +1124,37 @@ class KankanyaProvider : MainAPI() {
             if (fallbackResults.isEmpty()) fallbackResults = ranked
         }
 
-        
+        // Priority 0c: Extraction detected a POST search form
+        val primaryPostHits = tryPostSearch(trimmed, "/search/-------------.html")
+        if (primaryPostHits.isNotEmpty()) {
+            if (primaryPostHits.any { matchesQuery(it.name, trimmed) }) return primaryPostHits
+            if (fallbackResults.isEmpty()) fallbackResults = primaryPostHits
+        }
 
         // Stage 1: Compact, CMS-prioritized GET HTML/JSON search endpoints (strict 8s timeout)
         val candidateTemplates = listOf(
-            "/search/-------------.html?wd={query}",
+            "/search/-------------.html",
             "/search/{query}-------------.html",
+            "/search/-------------.html?wd={query}",
+            "/search/{query}-----.html",
             "/vodsearch/{query}-------------.html",
             "/index.php/vod/search.html?wd={query}",
-            "/index.php/vod/search/wd/{query}.html",
-            "/vodsearch/-------------.html?wd={query}",
-            "/search?wd={query}"
+            "/index.php/vod/search/wd/{query}.html"
         ).distinct()
 
         for (template in candidateTemplates) {
             val searchUrl = buildSearchUrl(template, trimmed)
             try {
-                val response = app.get(searchUrl, headers = defaultHeaders, timeout = 8L)
-                val rawText = response.text.trim()
-                if (isSearchCaptchaHtml(rawText)) continue
+                val page = safeGet(searchUrl, timeout = 8L)
+                val rawText = page.text.trim()
+                if (isSearchCaptchaHtml(rawText)) {
+                    captchaHit = true
+                    continue
+                }
                 val items = if (rawText.startsWith("{") || rawText.startsWith("[")) {
                     parseJsonSearchResults(rawText)
                 } else {
-                    val doc = response.document
+                    val doc = page.document
                     extractCardsFromDocument(doc, true, trimmed)
                         .ifEmpty { extractEmbeddedJsonSearchResults(doc) }
                         .ifEmpty { extractVideoLinksFallback(doc) }
@@ -738,13 +1187,17 @@ class KankanyaProvider : MainAPI() {
         }
 
         // Stage 4: POST form search fallback
-        val postHits = tryPostSearch(trimmed)
-        if (postHits.isNotEmpty()) {
-            if (postHits.any { matchesQuery(it.name, trimmed) }) return postHits
-            if (fallbackResults.isEmpty()) fallbackResults = postHits
+        // POST search already attempted in Priority 0c.
+
+        // Stage 5: Zero-CAPTCHA Direct Pinyin/Slug Detail Resolution + RSS Feed Search
+        if (primarySearchMode != "slug-direct" && (fallbackResults.isEmpty() || captchaHit)) {
+            val slugHits = tryDirectSlugSearch(trimmed)
+            val rssHits = tryRssSearch(trimmed)
+            val bypassCombined = rankSearchResults(slugHits + rssHits, trimmed)
+            if (bypassCombined.isNotEmpty()) return bypassCombined
         }
 
-        // Stage 5: Catalog-scan fallback when site enforces server-side search CAPTCHA
+        // Stage 6: Non-CAPTCHA homepage & category catalog scan fallback
         if (fallbackResults.isEmpty()) {
             val catalogHits = tryCatalogFilterSearch(trimmed)
             if (catalogHits.isNotEmpty()) return catalogHits
@@ -847,12 +1300,185 @@ class KankanyaProvider : MainAPI() {
         }
     }
 
+    private suspend fun fetchProxyDetailInfo(
+        source: String,
+        id: String
+    ): Triple<JSONObject?, List<Pair<String, String>>, Boolean> {
+        val detailApi = fixUrl(
+            "/api/proxy.php?action=detail&source=${URLEncoder.encode(source, "UTF-8")}&id=${URLEncoder.encode(id, "UTF-8")}"
+        )
+        return try {
+            val text = safeGet(detailApi, extraHeaders = ajaxHeaders, timeout = 10L).text.trim()
+            if (!text.startsWith("{")) return Triple(null, emptyList(), false)
+            val details = JSONObject(text).optJSONArray("details") ?: return Triple(null, emptyList(), false)
+            val item = details.optJSONObject(0) ?: return Triple(null, emptyList(), false)
+            val groupsArr = item.optJSONArray("episodes")
+            val parsedGroups = mutableListOf<List<Pair<String, String>>>()
+            if (groupsArr != null) {
+                for (g in 0 until groupsArr.length()) {
+                    val gObj = groupsArr.optJSONObject(g) ?: continue
+                    val epsArr = gObj.optJSONArray("episodes") ?: continue
+                    val eps = mutableListOf<Pair<String, String>>()
+                    for (e in 0 until epsArr.length()) {
+                        val epObj = epsArr.optJSONObject(e) ?: continue
+                        val epName = epObj.optString("name", "").trim().ifBlank { "第 ${e + 1} 集" }
+                        val epUrl = epObj.optString("url", "").trim()
+                        if (epUrl.startsWith("http")) {
+                            eps.add(epName to epUrl)
+                        }
+                    }
+                    if (eps.isNotEmpty()) parsedGroups.add(eps)
+                }
+            }
+            val directGroup = parsedGroups.firstOrNull { g -> g.any { isDirectMediaUrl(it.second) } }
+            val chosen = directGroup ?: parsedGroups.firstOrNull() ?: emptyList()
+            Triple(item, chosen, directGroup != null)
+        } catch (_: Throwable) {
+            Triple(null, emptyList(), false)
+        }
+    }
+
+    private suspend fun tryLoadFromProxyApi(url: String): LoadResponse? {
+        val src = extractQueryParam(url, "source")?.ifBlank { "qilin" } ?: "qilin"
+        val id = extractQueryParam(url, "id")?.takeIf { it.isNotBlank() } ?: return null
+        val hintTitle = extractQueryParam(url, "title").orEmpty()
+            .replace(Regex("""\s*\[[^\]]+\]$"""), "")
+            .trim()
+        ensureProxyConfigLoaded()
+        val officialSet = cachedProxyOfficialSources ?: setOf("qilin", "fy", "official")
+
+        val (primaryObj, primaryEps, primaryHasDirect) = fetchProxyDetailInfo(src, id)
+        val title = primaryObj?.optString("name", "")?.trim()?.ifBlank { hintTitle } ?: hintTitle
+        if (title.isBlank()) return null
+        var poster = primaryObj?.optString("pic", "")?.trim().orEmpty()
+        var plot = primaryObj?.optString("content", "")?.replace(Regex("<[^>]+>"), "")?.trim().orEmpty()
+
+        // Collect playable direct-m3u8 line(s): (sourceLabel, episodes)
+        val directLinePacks = mutableListOf<Pair<String, List<Pair<String, String>>>>()
+        if (primaryHasDirect && primaryEps.isNotEmpty()) {
+            directLinePacks.add(src to primaryEps)
+        }
+
+        // If user clicked an official-link item (e.g. from Homepage qilin) or jl (which can 403),
+        // automatically cross-search matching direct .m3u8 lines so playback succeeds immediately!
+        if (!primaryHasDirect || src.equals("jl", ignoreCase = true)) {
+            try {
+                val encodedTitle = URLEncoder.encode(title, "UTF-8")
+                val searchUrl = fixUrl("/api/proxy.php?action=search&wd=$encodedTitle")
+                val searchText = safeGet(searchUrl, extraHeaders = ajaxHeaders, timeout = 10L).text.trim()
+                if (searchText.startsWith("{")) {
+                    val arr = JSONObject(searchText).optJSONArray("results")
+                    val altCandidates = mutableListOf<Triple<Int, String, Pair<String, String>>>()
+                    val seenSrc = mutableSetOf(src)
+                    if (arr != null) {
+                        for (i in 0 until arr.length().coerceAtMost(50)) {
+                            val cand = arr.optJSONObject(i) ?: continue
+                            val cSrc = cand.optString("source", "").trim()
+                            val cId = cand.optString("id", "").trim()
+                            val cName = cand.optString("name", "").trim()
+                            val cSrcName = cand.optString("source_name", "").trim().ifBlank { cSrc }
+                            if (cSrc.isBlank() || cId.isBlank() || cSrc in seenSrc) continue
+                            if (cSrc in officialSet || cSrcName.contains("官采") || cSrcName.contains("官方源")) continue
+                            if (!matchesQuery(cName, title)) continue
+                            seenSrc.add(cSrc)
+                            val exactBonus = if (normalizeSearchText(cName) == normalizeSearchText(title)) 100 else 0
+                            val lineBonus = if (cSrc.equals("jl", ignoreCase = true)) 10 else 50
+                            altCandidates.add(Triple(exactBonus + lineBonus, cSrcName, cSrc to cId))
+                        }
+                    }
+                    for ((_, label, pair) in altCandidates.sortedByDescending { it.first }.take(3)) {
+                        val (altObj, altEps, altDirect) = fetchProxyDetailInfo(pair.first, pair.second)
+                        if (altDirect && altEps.isNotEmpty()) {
+                            // Prefer reliable direct lines (mj/360zy/dytt/ik/md) ahead of jl
+                            if (src.equals("jl", ignoreCase = true) && !pair.first.equals("jl", ignoreCase = true)) {
+                                directLinePacks.add(0, label to altEps)
+                            } else {
+                                directLinePacks.add(label to altEps)
+                            }
+                            if (poster.isBlank()) poster = altObj?.optString("pic", "")?.trim().orEmpty()
+                            if (plot.isBlank()) plot = altObj?.optString("content", "")?.replace(Regex("<[^>]+>"), "")?.trim().orEmpty()
+                            if (directLinePacks.size >= 3) break
+                        }
+                    }
+                }
+            } catch (_: Throwable) {
+                // Keep whatever episodes we already fetched
+            }
+        }
+
+        val finalPoster = fixUrlNull(poster.ifBlank { null })
+        val finalPlot = plot.ifBlank { null }
+
+        if (directLinePacks.isNotEmpty()) {
+            val basePack = directLinePacks.first().second
+            val packedEpisodes = basePack.mapIndexed { idx, (epName, epUrl) ->
+                val sourcesArr = JSONArray()
+                val seenEpUrls = mutableSetOf<String>()
+                for ((lineLabel, lineEps) in directLinePacks) {
+                    val matchEp = lineEps.getOrNull(idx) ?: if (basePack.size == 1) lineEps.firstOrNull() else null
+                    val u = matchEp?.second ?: continue
+                    if (u in seenEpUrls) continue
+                    seenEpUrls.add(u)
+                    sourcesArr.put(JSONObject().put("label", lineLabel).put("url", u))
+                }
+                val epData = if (sourcesArr.length() > 1) {
+                    "proxyplay::" + sourcesArr.toString()
+                } else {
+                    epUrl
+                }
+                epName to epData
+            }
+            return if (packedEpisodes.size > 1) {
+                val episodes = packedEpisodes.mapIndexed { index, (epName, epData) ->
+                    newEpisode(epData) {
+                        this.name = epName
+                        this.episode = index + 1
+                    }
+                }
+                newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
+                    this.posterUrl = finalPoster
+                    this.plot = finalPlot
+                }
+            } else {
+                newMovieLoadResponse(title, url, TvType.Movie, packedEpisodes[0].second) {
+                    this.posterUrl = finalPoster
+                    this.plot = finalPlot
+                }
+            }
+        }
+
+        if (primaryEps.isNotEmpty()) {
+            return if (primaryEps.size > 1) {
+                val episodes = primaryEps.mapIndexed { index, (epName, epUrl) ->
+                    newEpisode(epUrl) {
+                        this.name = epName
+                        this.episode = index + 1
+                    }
+                }
+                newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
+                    this.posterUrl = finalPoster
+                    this.plot = finalPlot
+                }
+            } else {
+                newMovieLoadResponse(title, url, TvType.Movie, primaryEps[0].second) {
+                    this.posterUrl = finalPoster
+                    this.plot = finalPlot
+                }
+            }
+        }
+
+        return null
+    }
+
     override suspend fun load(url: String): LoadResponse? {
         if (isDirectMediaUrl(url)) {
             return newMovieLoadResponse(name, url, TvType.Movie, url)
         }
+        if (url.contains("proxy.php", ignoreCase = true) && url.contains("action=detail", ignoreCase = true)) {
+            tryLoadFromProxyApi(url)?.let { return it }
+        }
         val document = try {
-            app.get(url, headers = defaultHeaders, timeout = 12L).document
+            safeGet(url, timeout = 12L).document
         } catch (_: Throwable) {
             return tryLoadFromMacCmsApi(url)
         }
@@ -866,11 +1492,13 @@ class KankanyaProvider : MainAPI() {
             .firstOrNull { it.isNotBlank() }
             ?: return tryLoadFromMacCmsApi(url)
 
+        val thumbEl = document.selectFirst(".module-info-poster img, .stui-content__thumb img, .stui-content__thumb a[data-original], .hl-item-thumb, .detail-pic img, img.lazyload, [data-original]")
         val poster = fixUrlNull(
             document.selectFirst("meta[property=\"og:image\"]")?.attr("content")
-                ?.ifBlank { document.selectFirst(".module-info-poster img, .stui-content__thumb img, .hl-item-thumb, .detail-pic img")?.attr("data-original") }
-                ?.ifBlank { document.selectFirst(".module-info-poster img, .stui-content__thumb img, .hl-item-thumb, .detail-pic img")?.attr("data-src") }
-                ?.ifBlank { document.selectFirst(".module-info-poster img, .stui-content__thumb img, .detail-pic img")?.attr("src") }
+                ?.ifBlank { thumbEl?.attr("data-original") }
+                ?.ifBlank { thumbEl?.attr("data-src") }
+                ?.ifBlank { thumbEl?.attr("data-lazy-src") }
+                ?.ifBlank { thumbEl?.attr("src") }
         )
         val plot = document.selectFirst("meta[name=\"description\"]")?.attr("content")?.trim()
 
@@ -983,22 +1611,32 @@ class KankanyaProvider : MainAPI() {
                 url = cleaned,
                 type = type
             ) {
-                this.referer = refererUrl
-                this.headers = mapOf(
-                    "User-Agent" to (defaultHeaders["User-Agent"] ?: ""),
-                    "Referer" to refererUrl
-                )
+                val hdrs = LinkedHashMap<String, String>()
+                hdrs["User-Agent"] = defaultHeaders["User-Agent"] ?: ""
+                if (refererUrl.isNotBlank()) {
+                    this.referer = refererUrl
+                    hdrs["Referer"] = refererUrl
+                }
+                this.headers = hdrs
             }
         )
     }
 
-    private fun tryDecodePlayerAaaa(html: String): String? {
+    private fun extractPlayerAaaaJson(html: String): JSONObject? {
         val match = Regex("""player_aaaa\s*=\s*(\{[\s\S]*?\})\s*(?:;|</script>)""")
             .find(html)
             ?: Regex("""player_aaaa\s*=\s*(\{[^\n]+\})""").find(html)
             ?: return null
         return try {
-            val json = JSONObject(match.groupValues[1])
+            JSONObject(match.groupValues[1])
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    private fun tryDecodePlayerAaaa(html: String): String? {
+        val json = extractPlayerAaaaJson(html) ?: return null
+        return try {
             val rawUrl = json.optString("url", "").trim()
             if (rawUrl.isBlank()) return null
             val encrypt = json.optInt("encrypt", 0)
@@ -1018,6 +1656,42 @@ class KankanyaProvider : MainAPI() {
         } catch (_: Throwable) {
             null
         }
+    }
+
+    /**
+     * Resolves MacCMS playerconfig.js custom parser URLs (e.g. ffm3u8 / zy1080_01
+     * mapping to /ddcloud/index.php?url=...) so tokenized player_aaaa.url
+     * streams resolve directly to .m3u8 without waiting for WebView.
+     */
+    private suspend fun resolveMacCmsPlayerConfigUrl(html: String, pageUrl: String): String? {
+        val json = extractPlayerAaaaJson(html) ?: return null
+        val rawUrl = json.optString("url", "").trim()
+        val fromKey = json.optString("from", "").trim()
+        if (rawUrl.isBlank() || fromKey.isBlank()) return null
+        try {
+            var playerList = cachedPlayerList
+            if (playerList == null) {
+                val cfgSrc = Regex("""<script[^>]+src=["']([^"']*playerconfig\.js[^"']*)["']""", RegexOption.IGNORE_CASE)
+                    .find(html)?.groupValues?.getOrNull(1)
+                    ?: "/static/js/playerconfig.js"
+                val cfgResp = safeGet(fixUrl(cfgSrc), extraHeaders = mapOf("Referer" to pageUrl), timeout = 8L)
+                val listMatch = Regex("""player_list\s*=\s*(\{[\s\S]*?\})\s*;""").find(cfgResp.text)
+                    ?: Regex("""player_list\s*=\s*(\{[^\n]+\})""").find(cfgResp.text)
+                if (listMatch != null) {
+                    playerList = JSONObject(listMatch.groupValues[1])
+                    cachedPlayerList = playerList
+                }
+            }
+            val parsePrefix = playerList?.optJSONObject(fromKey)?.optString("parse", "").orEmpty().trim()
+                .replace("\\/", "/")
+            if (parsePrefix.isNotBlank()) {
+                val combined = parsePrefix + rawUrl
+                return fixUrl(combined)
+            }
+        } catch (_: Throwable) {
+            // Fall through to iframe / WebView resolver
+        }
+        return null
     }
 
     private suspend fun extractStreamsFromHtml(
@@ -1112,9 +1786,9 @@ class KankanyaProvider : MainAPI() {
 
         // Fetch embed iframe HTML directly and scan for m3u8/mp4/player config
         return try {
-            val iframeResp = app.get(
+            val iframeResp = safeGet(
                 embedUrl,
-                headers = defaultHeaders + mapOf("Referer" to refererUrl),
+                extraHeaders = mapOf("Referer" to refererUrl),
                 timeout = 10L
             )
             val (ok, _) = extractStreamsFromHtml(iframeResp.text, iframeResp.document, embedUrl, "Iframe", callback)
@@ -1130,9 +1804,40 @@ class KankanyaProvider : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        // Stage 0p: Multi-line Proxy Aggregator packed episode payload
+        if (data.startsWith("proxyplay::")) {
+            var emittedAny = false
+            try {
+                val arr = JSONArray(data.removePrefix("proxyplay::"))
+                for (i in 0 until arr.length()) {
+                    val obj = arr.optJSONObject(i) ?: continue
+                    val epUrl = obj.optString("url", "").trim()
+                    val label = obj.optString("label", "线路${i + 1}").trim().ifBlank { "线路${i + 1}" }
+                    if (epUrl.startsWith("http") && isDirectMediaUrl(epUrl)) {
+                        emitStream(epUrl, "", label, callback)
+                        emittedAny = true
+                    }
+                }
+                if (!emittedAny) {
+                    for (i in 0 until arr.length().coerceAtMost(3)) {
+                        val obj = arr.optJSONObject(i) ?: continue
+                        val epUrl = obj.optString("url", "").trim()
+                        if (epUrl.startsWith("http") && inspectEmbedUrl(epUrl, "$mainUrl/", subtitleCallback, callback)) {
+                            emittedAny = true
+                            break
+                        }
+                    }
+                }
+            } catch (_: Throwable) {
+                // Fall through if payload malformed
+            }
+            if (emittedAny) return true
+        }
+
         // Stage 0: Short-circuit if data is already a direct .m3u8 / .mp4 / .mpd stream URL
         if (isDirectMediaUrl(data)) {
-            emitStream(data, "$mainUrl/", "Direct", callback)
+            val isProxySite = "standard" == "proxy-api"
+            emitStream(data, if (isProxySite) "" else "$mainUrl/", "Direct", callback)
             return true
         }
 
@@ -1140,7 +1845,7 @@ class KankanyaProvider : MainAPI() {
         val embedUrls = mutableListOf<String>()
 
         try {
-            val response = app.get(data, headers = defaultHeaders, timeout = 12L)
+            val response = safeGet(data, timeout = 12L)
             val html = response.text
             val doc = response.document
 
@@ -1149,6 +1854,15 @@ class KankanyaProvider : MainAPI() {
             found = pageFound
             if (!playerEmbed.isNullOrBlank()) {
                 embedUrls.add(fixUrl(playerEmbed))
+            }
+
+            // Stage 3b: MacCMS playerconfig.js parser proxy (e.g. /ddcloud/index.php?url=...)
+            if (!found) {
+                resolveMacCmsPlayerConfigUrl(html, data)?.let { parseUrl ->
+                    if (parseUrl != data && parseUrl !in embedUrls) {
+                        embedUrls.add(0, parseUrl)
+                    }
+                }
             }
 
             // Collect candidate player iframes (skipping ad/comment/analytics iframes)
@@ -1203,7 +1917,7 @@ class KankanyaProvider : MainAPI() {
                 try {
                     val resolved = app.get(
                         target,
-                        headers = defaultHeaders + mapOf("Referer" to data),
+                        headers = buildRequestHeaders(mapOf("Referer" to data)),
                         interceptor = webViewResolver,
                         timeout = 15L
                     ).url
