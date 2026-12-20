@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T09:49:21.714Z",
+  "generatedAt": "2026-12-20T10:57:35.998Z",
   "repository": {
     "name": "我的云流自建影视仓库",
     "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
@@ -10,13 +10,17 @@
     {
       "name": "蛋蛋鸭",
       "internalName": "KankanyaProvider",
-      "mainUrl": "https://www.kankanya.pro",
+      "mainUrl": "https://kankanya.pro",
       "language": "zh",
       "cmsType": "MacCMS / 苹果CMS",
       "tvTypes": [
         "Movie",
         "TvSeries",
-        "Anime"
+        "Anime",
+        "AsianDrama",
+        "Cartoon",
+        "Documentary",
+        "Others"
       ],
       "searchUrlTemplate": "/search/-------------.html?wd={query}",
       "categories": [
@@ -39,6 +43,16 @@
           "name": "动漫",
           "path": "/type/4.html",
           "tvType": "Anime"
+        },
+        {
+          "name": "今日更新",
+          "path": "/label/new.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "热榜RANKING",
+          "path": "/label/hot.html",
+          "tvType": "Others"
         }
       ],
       "selectors": {
