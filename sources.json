@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T05:41:29.106Z",
+  "generatedAt": "2026-12-20T08:29:19.429Z",
   "repository": {
     "name": "我的云流自建影视仓库",
     "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
@@ -8,32 +8,48 @@
   },
   "sources": [
     {
-      "name": "yuny.app",
-      "internalName": "YunyAppProvider",
-      "mainUrl": "https://www.yuny.app",
+      "name": "看看鸭",
+      "internalName": "KankanyaProvider",
+      "mainUrl": "https://www.kankanya.me",
       "language": "zh",
-      "cmsType": "通用视频站",
+      "cmsType": "MacCMS / 苹果CMS",
       "tvTypes": [
         "Movie",
-        "TvSeries"
+        "TvSeries",
+        "Anime"
       ],
-      "searchUrlTemplate": "/search?q={query}",
+      "searchUrlTemplate": "/search/-------------.html?wd={query}",
       "categories": [
         {
-          "name": "最新更新",
-          "path": "/",
+          "name": "电影",
+          "path": "/type/dianying.html",
           "tvType": "Movie"
+        },
+        {
+          "name": "剧集",
+          "path": "/type/juji.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "综艺",
+          "path": "/type/zongyi.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "动漫",
+          "path": "/type/dongman.html",
+          "tvType": "Anime"
         }
       ],
       "selectors": {
-        "listItem": "article, .video-item, .movie-card",
-        "title": "h3, h2, .title, a[title]",
+        "listItem": ".module-item",
+        "title": ".module-poster-item-title, .module-card-item-title, a[title]",
         "link": "a[href]",
         "poster": "img",
-        "posterAttr": "src",
-        "badge": ".badge, .quality, .note",
-        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
-        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+        "posterAttr": "data-original",
+        "badge": ".module-item-note",
+        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "playerIframe": "iframe[src], video source[src]"
       },
       "streamHints": {
         "hasM3u8": false,
@@ -41,8 +57,7 @@
         "iframeHosts": [],
         "playerPattern": "通用 HTML5 / Iframe 嗅探"
       },
-      "requiresWebView": true,
-      "extractionStrategy": "HTML 源码 + WebViewResolver 嗅探兜底"
+      "extractionStrategy": "HTML 源码 DOM 选择器提取"
     }
   ]
 }
