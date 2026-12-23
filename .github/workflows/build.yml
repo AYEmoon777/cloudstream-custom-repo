@@ -10,6 +10,12 @@ on:
     paths-ignore:
       - '*.md'
   workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: '强制全量重新编译所有站点（忽略增量缓存）'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -21,37 +27,193 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v5
 
+      - name: Compute incremental build plan
+        id: plan
+        env:
+          FORCE_REBUILD: ${{ inputs.force_rebuild == true }}
+        run: |
+          set -euo pipefail
+          mkdir -p ./prev-builds ./builds
+          if git fetch --depth=1 origin builds:refs/remotes/origin/builds 2>/dev/null; then
+            git archive refs/remotes/origin/builds | tar -x -C ./prev-builds 2>/dev/null || true
+          fi
+
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const forceRebuild = process.env.FORCE_REBUILD === 'true';
+          const outFile = process.env.GITHUB_OUTPUT;
+          const setOut = (k, v) => {
+            if (outFile) fs.appendFileSync(outFile, k + '=' + v + '\n');
+          };
+
+          const readJson = (p) => {
+            try {
+              return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
+            } catch {
+              return null;
+            }
+          };
+
+          const currHashes = readJson('module-hashes.json');
+          const prevHashes = readJson(path.join('prev-builds', 'module-hashes.json'));
+          const prevPlugins = readJson(path.join('prev-builds', 'plugins.json'));
+
+          if (!currHashes || !currHashes.modules || typeof currHashes.modules !== 'object') {
+            console.log('No module-hashes.json found -> running full build.');
+            setOut('mode', 'full');
+            setOut('has_changes', 'true');
+            setOut('changed_csv', '');
+            setOut('reused_csv', '');
+            process.exit(0);
+          }
+
+          const prevPluginMap = new Map();
+          if (Array.isArray(prevPlugins)) {
+            for (const item of prevPlugins) {
+              if (item && typeof item.internalName === 'string') {
+                prevPluginMap.set(item.internalName, item);
+              }
+            }
+          }
+
+          const rootSame = Boolean(
+            !forceRebuild &&
+            prevHashes &&
+            prevHashes.rootHash &&
+            prevHashes.rootHash === currHashes.rootHash
+          );
+
+          const changed = [];
+          const reused = [];
+
+          for (const [mod, hash] of Object.entries(currHashes.modules)) {
+            const prevCs3 = path.join('prev-builds', mod + '.cs3');
+            const canReuse =
+              rootSame &&
+              prevHashes.modules &&
+              prevHashes.modules[mod] === hash &&
+              fs.existsSync(prevCs3) &&
+              prevPluginMap.has(mod);
+
+            if (canReuse) {
+              reused.push(mod);
+              fs.copyFileSync(prevCs3, path.join('builds', mod + '.cs3'));
+            } else {
+              changed.push(mod);
+            }
+          }
+
+          console.log('Incremental plan -> changed:', changed.join(',') || '(none)', '| reused:', reused.join(',') || '(none)');
+          setOut('mode', 'incremental');
+          setOut('has_changes', changed.length > 0 ? 'true' : 'false');
+          setOut('changed_csv', changed.join(','));
+          setOut('reused_csv', reused.join(','));
+          NODE
+
       - name: Setup Java 17 (Temurin)
+        if: steps.plan.outputs.has_changes == 'true'
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Setup Android SDK
+        if: steps.plan.outputs.has_changes == 'true'
         uses: android-actions/setup-android@v4
         with:
           accept-android-sdk-licenses: true
           packages: ''
 
       - name: Install Android SDK 35 & Build Tools
+        if: steps.plan.outputs.has_changes == 'true'
         run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle 8.12
+        if: steps.plan.outputs.has_changes == 'true'
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12'
 
-      - name: Build .cs3 plugins and plugins.json
+      - name: Build changed .cs3 plugins and merge plugins.json
+        env:
+          BUILD_MODE: ${{ steps.plan.outputs.mode }}
+          HAS_CHANGES: ${{ steps.plan.outputs.has_changes }}
+          CHANGED_CSV: ${{ steps.plan.outputs.changed_csv }}
+          REUSED_CSV: ${{ steps.plan.outputs.reused_csv }}
         run: |
           set -euo pipefail
-          gradle make makePluginsJson --no-daemon --stacktrace
           mkdir -p ./builds
-          find . -path "*/build/*.cs3" -exec cp -f {} ./builds/ \;
-          if [ -f "build/plugins.json" ]; then
-            cp -f build/plugins.json ./builds/plugins.json
-          elif [ -f "plugins.json" ]; then
-            cp -f plugins.json ./builds/plugins.json
+
+          if [ "$HAS_CHANGES" = "true" ]; then
+            if [ -n "$CHANGED_CSV" ]; then
+              echo "Compiling only changed module(s): $CHANGED_CSV"
+              gradle make makePluginsJson -PonlyModules="$CHANGED_CSV" --no-daemon --stacktrace
+            else
+              echo "Compiling all active modules"
+              gradle make makePluginsJson --no-daemon --stacktrace
+            fi
+            find . -path "*/build/*.cs3" -exec cp -f {} ./builds/ \;
+          else
+            echo "No module source changed — reusing all prebuilt .cs3 plugins from builds branch!"
           fi
+
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+
+          const readJson = (p) => {
+            try {
+              return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
+            } catch {
+              return null;
+            }
+          };
+
+          const currHashes = readJson('module-hashes.json');
+          const prevPlugins = readJson(path.join('prev-builds', 'plugins.json'));
+          const freshPlugins = readJson(path.join('build', 'plugins.json'));
+
+          const prevMap = new Map();
+          if (Array.isArray(prevPlugins)) {
+            for (const item of prevPlugins) {
+              if (item && typeof item.internalName === 'string') {
+                prevMap.set(item.internalName, item);
+              }
+            }
+          }
+
+          const freshMap = new Map();
+          if (Array.isArray(freshPlugins)) {
+            for (const item of freshPlugins) {
+              if (item && typeof item.internalName === 'string') {
+                freshMap.set(item.internalName, item);
+              }
+            }
+          }
+
+          let merged = [];
+          if (currHashes && currHashes.modules && typeof currHashes.modules === 'object') {
+            for (const mod of Object.keys(currHashes.modules)) {
+              if (freshMap.has(mod)) {
+                merged.push(freshMap.get(mod));
+              } else if (prevMap.has(mod)) {
+                merged.push(prevMap.get(mod));
+              }
+            }
+          } else if (Array.isArray(freshPlugins)) {
+            merged = freshPlugins;
+          }
+
+          if (merged.length > 0) {
+            fs.writeFileSync(path.join('builds', 'plugins.json'), JSON.stringify(merged, null, 2) + '\n');
+          } else if (fs.existsSync('plugins.json')) {
+            fs.copyFileSync('plugins.json', path.join('builds', 'plugins.json'));
+          }
+          NODE
+
+          cp -f module-hashes.json ./builds/module-hashes.json 2>/dev/null || true
           cp -f repo.json ./builds/repo.json 2>/dev/null || true
           echo "Generated build artifacts:"
           ls -la ./builds

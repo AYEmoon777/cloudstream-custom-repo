@@ -1,169 +1,138 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T07:51:17.369Z",
+  "generatedAt": "2026-12-23T20:58:26.514Z",
   "repository": {
-    "name": "我的云流自建影视仓库",
-    "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
+    "name": "海外/成人库",
+    "description": "按独立分类隔离管理的海外/成人站点仓库",
     "author": "AYEmoon777"
   },
   "sources": [
     {
-      "name": "低端影视",
-      "internalName": "DdysProvider",
-      "mainUrl": "https://ddys.run",
-      "language": "zh",
-      "cmsType": "MacCMS / 苹果CMS",
+      "name": "javct.net",
+      "internalName": "JavctNetProvider",
+      "mainUrl": "https://javct.net",
+      "language": "en",
+      "cmsType": "通用视频站",
       "tvTypes": [
-        "Movie",
-        "TvSeries",
-        "Anime",
-        "Cartoon",
-        "AsianDrama"
+        "Others"
       ],
-      "searchUrlTemplate": "/video/{slug}.html",
+      "searchUrlTemplate": "/search/{query}",
       "categories": [
         {
-          "name": "电影",
-          "path": "/category/dianying.html",
-          "tvType": "Movie"
+          "name": "Latest Update",
+          "path": "/amateur",
+          "tvType": "Others"
         },
         {
-          "name": "剧集",
-          "path": "/category/juji.html",
-          "tvType": "TvSeries"
+          "name": "New Releases",
+          "path": "/amateur?sort=new-releases",
+          "tvType": "Others"
         },
         {
-          "name": "动漫",
-          "path": "/category/dongman.html",
-          "tvType": "Anime"
+          "name": "Most Viewed",
+          "path": "/amateur?sort=most-viewed",
+          "tvType": "Others"
         },
         {
-          "name": "最新专题",
-          "path": "/list/dongman-----------.html",
-          "tvType": "Anime"
+          "name": "Censored",
+          "path": "/censored",
+          "tvType": "Others"
+        },
+        {
+          "name": "Uncensored",
+          "path": "/uncensored",
+          "tvType": "Others"
+        },
+        {
+          "name": "Subtitle",
+          "path": "/subtitle",
+          "tvType": "Others"
         }
       ],
       "selectors": {
-        "listItem": ".stui-vodlist__box, .myui-vodlist__box, .vodlist_item, .fed-list-item",
-        "title": ".title a, .stui-vodlist__title a, .myui-vodlist__title a, a[title]",
+        "listItem": ".video-card, .movie-card, .video-item, .movie-item, .media-card, .card",
+        "title": "h3, h4, .title, .name, a[title]",
         "link": "a[href]",
-        "poster": ".lazyload, img",
-        "posterAttr": "data-original",
-        "badge": ".pic-text, .pic-tag, .fed-list-remarks",
-        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "poster": "img",
+        "posterAttr": "data-src",
+        "badge": ".duration, .quality, .badge, .meta, .tag",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
         "playerIframe": "iframe[src], video source[src]"
       },
       "streamHints": {
-        "hasM3u8": false,
-        "hasMp4": false,
+        "hasM3u8": true,
+        "hasMp4": true,
         "iframeHosts": [],
-        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+        "playerPattern": "实测可播 (POST /ajax/player (base64-xor) + dean-edwards-packer + embed data-api (ab=0))"
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
         "verified": true,
-        "verifiedQuery": "蜘蛛侠",
+        "verifiedQuery": "waaa-323",
         "verifiedCount": 2,
-        "slugDetailPattern": "/video/{slug}.html",
-        "rssFeedPath": "/rss.xml",
-        "mode": "slug-direct",
-        "fallbackTemplates": [
-          "/search/{query}-------------.html",
-          "/search/-------------.html",
-          "/search/-------------.html?wd={query}",
-          "/search/{query}-----.html",
-          "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
-          "/api.php/provide/vod/?ac=detail&wd={query}"
-        ]
-      }
-    },
-    {
-      "name": "洛雪TV",
-      "internalName": "TvProvider",
-      "mainUrl": "https://tv.lxyy.club",
-      "language": "zh",
-      "cmsType": "聚合代理 API (Proxy JSON)",
-      "tvTypes": [
-        "Movie",
-        "TvSeries"
-      ],
-      "searchUrlTemplate": "/api/proxy.php?action=search&wd={query}",
-      "categories": [
-        {
-          "name": "最新更新",
-          "path": "/",
-          "tvType": "Movie"
-        }
-      ],
-      "selectors": {
-        "listItem": "article, .video-item, .movie-card",
-        "title": "h3, h2, .title, a[title]",
-        "link": "a[href]",
-        "poster": "img",
-        "posterAttr": "src",
-        "badge": ".badge, .quality, .note",
-        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
-        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
-      },
-      "streamHints": {
-        "hasM3u8": true,
-        "hasMp4": true,
-        "iframeHosts": [
-          "jimaoys99.com"
-        ],
-        "playerPattern": "Iframe 嵌套播放器 (jimaoys99.com)"
-      },
-      "apiEndpoint": "/api/proxy.php",
-      "requiresWebView": true,
-      "extractionStrategy": "脚本内置聚合代理 API 嗅探",
-      "searchConfig": {
-        "method": "GET",
-        "paramName": "wd",
-        "responseType": "json",
-        "verified": true,
-        "verifiedQuery": "蜘蛛侠",
-        "verifiedCount": 60,
-        "detailUrlPattern": "/api/proxy.php?action=detail&source={source}&id={id}",
-        "mode": "proxy-api",
+        "detailUrlPattern": "/v/{id}",
         "fallbackTemplates": [
           "/search?q={query}",
-          "/?wd={query}",
+          "/ajax/search",
+          "/api/search",
           "/search?wd={query}",
           "/search?keyword={query}",
-          "/search/{query}",
           "/search/{query}.html"
-        ]
+        ],
+        "mode": "standard"
+      },
+      "dynamicPlayer": {
+        "endpoint": "/ajax/player",
+        "method": "POST",
+        "encryption": "base64-xor",
+        "tokenVar": "__pt",
+        "tokenParam": "pt",
+        "keyVar": "__pk",
+        "filmIdParam": "filmId",
+        "episodeParam": "episode",
+        "filmIdAttr": "data-source",
+        "episodeAttr": "data-id",
+        "encField": "player_enc",
+        "nextTokenField": "next_pt",
+        "nextKeyField": "next_pk",
+        "serverButtonSelector": ".switch-source[data-source]",
+        "sourceMode": "inline"
       }
     },
     {
-      "name": "奈飞工厂",
-      "internalName": "NetflixgcProvider",
-      "mainUrl": "https://www.netflixgc.com",
+      "name": "爱迪影视",
+      "internalName": "AidiProvider",
+      "mainUrl": "https://aidi.tv",
       "language": "zh",
-      "cmsType": "MacCMS / 苹果CMS",
+      "cmsType": "MacCMS / 苹果CMS (海螺/首涂)",
       "tvTypes": [
         "Movie",
         "TvSeries",
-        "Documentary"
+        "Anime",
+        "Documentary",
+        "AsianDrama",
+        "Cartoon",
+        "Live",
+        "Others"
       ],
       "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
       "categories": [
         {
           "name": "电影",
-          "path": "/vodshow/1-----------.html",
+          "path": "/movie/",
           "tvType": "Movie"
         },
         {
-          "name": "连续剧",
-          "path": "/vodshow/2-----------.html",
+          "name": "剧集",
+          "path": "/tv/",
           "tvType": "TvSeries"
         },
         {
-          "name": "纪录片",
-          "path": "/vodshow/24-----------.html",
-          "tvType": "Documentary"
+          "name": "动漫",
+          "path": "/anime/",
+          "tvType": "Anime"
         }
       ],
       "selectors": {
@@ -187,94 +156,920 @@
         "method": "GET",
         "responseType": "json",
         "verified": true,
-        "detailUrlPattern": "/voddetail/{id}.html",
-        "verifiedQuery": "蜘蛛侠",
-        "verifiedCount": 20,
-        "mode": "standard",
+        "verifiedQuery": "模范出租",
+        "verifiedCount": 3,
+        "detailUrlPattern": "/tv/{id}.html",
         "fallbackTemplates": [
           "/vodsearch/{query}-------------.html",
           "/vodsearch/-------------.html?wd={query}",
-          "/vodsearch/{query}-----.html",
-          "/api.php/provide/vod/?ac=detail&wd={query}",
-          "/search/{query}-------------.html",
-          "/vodsearch/{query}------------.html"
-        ]
+          "/search/wd/%E8%A1%8C%E5%B0%B8%E8%B5%B0%E8%82%89.html?wd={query}",
+          "/search/wd/%E8%A1%8C%E5%B0%B8%E8%B5%B0%E8%82%89/{query}.html",
+          "/search/wd/%E6%B5%B7%E8%B4%BC%E7%8E%8B.html?wd={query}",
+          "/search/wd/%E6%B5%B7%E8%B4%BC%E7%8E%8B/{query}.html"
+        ],
+        "mode": "standard"
       }
     },
     {
-      "name": "蛋蛋鸭",
-      "internalName": "KankanyaProvider",
-      "mainUrl": "https://kankanya.pro",
-      "language": "zh",
-      "cmsType": "MacCMS / 苹果CMS",
+      "name": "JAVCC.ME",
+      "internalName": "JAVCCMEProvider",
+      "mainUrl": "https://javcc.me",
+      "language": "en",
+      "cmsType": "通用视频站",
       "tvTypes": [
-        "Movie",
-        "TvSeries",
-        "Anime"
+        "Others"
       ],
-      "searchUrlTemplate": "/search/{query}-------------.html",
+      "searchUrlTemplate": "/search/{query}",
       "categories": [
         {
-          "name": "电影",
-          "path": "/type/1.html",
-          "tvType": "Movie"
+          "name": "Censored",
+          "path": "/category/censored",
+          "tvType": "Others"
         },
         {
-          "name": "剧集",
-          "path": "/type/2.html",
-          "tvType": "TvSeries"
+          "name": "English Subtitle",
+          "path": "/category/english-subtitle",
+          "tvType": "Others"
         },
         {
-          "name": "综艺",
-          "path": "/type/3.html",
-          "tvType": "TvSeries"
+          "name": "Reducing Mosaic",
+          "path": "/category/reducing-mosaic",
+          "tvType": "Others"
         },
         {
-          "name": "动漫",
-          "path": "/type/4.html",
-          "tvType": "Anime"
-        },
-        {
-          "name": "热榜RANKING",
-          "path": "/label/hot.html",
+          "name": "Category",
+          "path": "/category",
           "tvType": "Others"
         }
       ],
       "selectors": {
-        "listItem": ".module-item",
-        "title": ".module-poster-item-title, .module-card-item-title, a[title]",
+        "listItem": "article.loop-video",
+        "title": "h3, h2, .title, a[title]",
         "link": "a[href]",
         "poster": "img",
-        "posterAttr": "data-original",
-        "badge": ".module-item-note",
-        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
-        "playerIframe": "iframe[src], video source[src]"
+        "posterAttr": "data-src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
       },
       "streamHints": {
-        "hasM3u8": false,
+        "hasM3u8": true,
         "hasMp4": false,
-        "iframeHosts": [],
-        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+        "iframeHosts": [
+          "pxdrop.lijit.com"
+        ],
+        "playerPattern": "实测可播 (rocket-lazyload-b64 + reversed-b64-xor-servers + cryptojs-json-aes)"
       },
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
         "method": "GET",
-        "paramName": "wd",
         "responseType": "html",
         "verified": true,
-        "detailUrlPattern": "/detail/{id}.html",
-        "listItemSelector": ".module-card-item",
-        "verifiedQuery": "奥本海默",
+        "listItemSelector": ".thumb-block",
+        "verifiedQuery": "MIST-536-RM",
+        "verifiedCount": 1,
+        "detailUrlPattern": "/{id}",
+        "fallbackTemplates": [
+          "/?s={query}",
+          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
+          "/ajax/search",
+          "/api/search",
+          "/search?q={query}",
+          "/search?wd={query}"
+        ],
+        "mode": "standard"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：详情页嵌入 · 720p · 可播 · 时长 3:07:59 · 1128 分片 · BMP 伪装头部 (+58B) 包裹 MPEG-TS 流"
+    },
+    {
+      "name": "SEXTB.NET",
+      "internalName": "SEXTBNETProvider",
+      "mainUrl": "https://sextb.net",
+      "language": "en",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Others"
+      ],
+      "searchUrlTemplate": "/search/{query}",
+      "categories": [
+        {
+          "name": "Latest Updates",
+          "path": "/genre/amateur-9yvovjqr",
+          "tvType": "Others"
+        },
+        {
+          "name": "New Releases",
+          "path": "/genre/amateur-9yvovjqr?genre=all&studio=all&quality=all&year=all&sort=release",
+          "tvType": "Others"
+        },
+        {
+          "name": "Most Liked",
+          "path": "/genre/amateur-9yvovjqr?genre=all&studio=all&quality=all&year=all&sort=liked",
+          "tvType": "Others"
+        },
+        {
+          "name": "Most Viewed",
+          "path": "/genre/amateur-9yvovjqr?genre=all&studio=all&quality=all&year=all&sort=viewed",
+          "tvType": "Others"
+        },
+        {
+          "name": "Drama",
+          "path": "/genre/drama-77m63t0l",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "Most Favorite",
+          "path": "/genre/amateur-9yvovjqr?genre=all&studio=all&quality=all&year=all&sort=favorite",
+          "tvType": "Others"
+        },
+        {
+          "name": "Uncen Leaked",
+          "path": "/genre/uncensored-leaked-g3ilk7fv",
+          "tvType": "Others"
+        },
+        {
+          "name": "LTX Decensored",
+          "path": "/genre/ltx-encode-s69gd8nr",
+          "tvType": "Others"
+        },
+        {
+          "name": "Reducing Mosaic",
+          "path": "/genre/reducing-mosaic-m9t1emw5",
+          "tvType": "Others"
+        },
+        {
+          "name": "Anal",
+          "path": "/genre/anal-i110qb2f",
+          "tvType": "Others"
+        },
+        {
+          "name": "AV Idol",
+          "path": "/genre/av-idol-iehlutfv",
+          "tvType": "Others"
+        },
+        {
+          "name": "Beautiful Girl",
+          "path": "/genre/beautiful-girl-gfj6q48a",
+          "tvType": "Others"
+        },
+        {
+          "name": "Beautiful Pussy",
+          "path": "/genre/beautiful-pussy-8f77qp0x",
+          "tvType": "Others"
+        },
+        {
+          "name": "Big Asses",
+          "path": "/genre/big-asses-5wu4ywmm",
+          "tvType": "Others"
+        },
+        {
+          "name": "Big Tits",
+          "path": "/genre/big-tits-31o5h91z",
+          "tvType": "Others"
+        },
+        {
+          "name": "Blowjob",
+          "path": "/genre/blowjob-6w43evzo",
+          "tvType": "Others"
+        },
+        {
+          "name": "Bondage",
+          "path": "/genre/bondage-wywuaggb",
+          "tvType": "Others"
+        },
+        {
+          "name": "Bukkake",
+          "path": "/genre/bukkake-x1shvx5k",
+          "tvType": "Others"
+        },
+        {
+          "name": "Cheating Wife",
+          "path": "/genre/cheating-wife-5t8dbpw4",
+          "tvType": "Others"
+        },
+        {
+          "name": "Cosplay",
+          "path": "/genre/cosplay-d5rzeneh",
+          "tvType": "Others"
+        },
+        {
+          "name": "Creampie",
+          "path": "/genre/creampie-op4zbmc6",
+          "tvType": "Others"
+        },
+        {
+          "name": "Cumshot",
+          "path": "/genre/cumshot-6tipk14z",
+          "tvType": "Others"
+        },
+        {
+          "name": "Deep Throat",
+          "path": "/genre/deep-throat-mdtpchzx",
+          "tvType": "Others"
+        },
+        {
+          "name": "Doggy Style",
+          "path": "/genre/doggy-style-qvhstnax",
+          "tvType": "Others"
+        },
+        {
+          "name": "Facials",
+          "path": "/genre/facials-h095hk17",
+          "tvType": "Others"
+        },
+        {
+          "name": "Featured Actress",
+          "path": "/genre/featured-actress-voyryejw",
+          "tvType": "Others"
+        },
+        {
+          "name": "Series",
+          "path": "/list-series",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "See more",
+          "path": "/genre/censored",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": ".video-card, .movie-card, .video-item, .movie-item, .media-card, .card",
+        "title": "h3, h4, .title, .name, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-src",
+        "badge": ".duration, .quality, .badge, .meta, .tag",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [
+          "creative.whitetrafsa.com",
+          "uldcbkdl.xyz"
+        ],
+        "playerPattern": "实测可播 (POST /ajax/player (base64-xor) + dean-edwards-packer)"
+      },
+      "extractionStrategy": "HTML 源码 DOM 选择器提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "listItemSelector": ".movie-card",
+        "verifiedQuery": "ltx",
+        "verifiedCount": 9,
+        "detailUrlPattern": "/{id}",
+        "fallbackTemplates": [
+          "/ajax/suggest?mid=1&wd={query}&limit=20",
+          "/?s={query}",
+          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
+          "/ajax/search",
+          "/api/search",
+          "/search?q={query}"
+        ],
+        "mode": "standard"
+      },
+      "dynamicPlayer": {
+        "endpoint": "/ajax/player",
+        "method": "POST",
+        "encryption": "base64-xor",
+        "tokenVar": "__pt",
+        "tokenParam": "pt",
+        "keyVar": "__pk",
+        "filmIdParam": "filmId",
+        "episodeParam": "episode",
+        "filmIdAttr": "data-source",
+        "episodeAttr": "data-id",
+        "encField": "player_enc",
+        "nextTokenField": "next_pt",
+        "nextKeyField": "next_pk",
+        "serverButtonSelector": ".btn-player, .episode-item, .server-item",
+        "sourceScriptUrls": [
+          "https://sextb.net/js/sextb.js?v=5.446"
+        ],
+        "sourceMode": "script"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (1 条正片 / 2 条线路) · 最佳：F4 HLS-API · 720p · 可播 · 时长 2:26:49 · 1762 分片 · MPEG-TS (0x47) · 伪装 MIME (image/png)"
+    },
+    {
+      "name": "Just a moment...",
+      "internalName": "JustAMomentProvider",
+      "mainUrl": "https://javfc2.xyz",
+      "language": "en",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Movie",
+        "TvSeries"
+      ],
+      "searchUrlTemplate": "/search?keyword={query}",
+      "categories": [
+        {
+          "name": "最新更新",
+          "path": "/",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": "article, .video-item, .movie-card",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "实测可播 (browser-network-sniff)"
+      },
+      "requiresWebView": true,
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "listItemSelector": "article, .video-item, .movie-card",
+        "verifiedQuery": "FC2PPV 5027276 An 18-year-old girl gets seduced just in time for the New Year. With soft, full, F-cup breasts, she’s gua",
+        "verifiedCount": 0,
+        "detailUrlPattern": "/watch/{id}.html",
+        "fallbackTemplates": [
+          "/search?q={query}",
+          "/?s={query}",
+          "/search/{query}",
+          "/search?wd={query}",
+          "/search/{query}.html",
+          "/search.html?wd={query}"
+        ],
+        "autoCookie": "UGVyc2lzdFN0b3JhZ2U=%7B%7D"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：WebView Video.js 运行时 · 可播 · 时长 1:33:16 · 560 分片 · BMP 伪装头部 (+58B) 包裹 MPEG-TS 流"
+    },
+    {
+      "name": "Javsaga",
+      "internalName": "JavsagaProvider",
+      "mainUrl": "https://javsaga.ninja",
+      "language": "en",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "TvSeries",
+        "Documentary"
+      ],
+      "searchUrlTemplate": "/search/{query}",
+      "categories": [
+        {
+          "name": "Amateur",
+          "path": "/category/amateur",
+          "tvType": "Others"
+        },
+        {
+          "name": "Censored",
+          "path": "/category/censored-jav",
+          "tvType": "Others"
+        },
+        {
+          "name": "Uncensored",
+          "path": "/category/uncensored-jav",
+          "tvType": "Others"
+        },
+        {
+          "name": "Chinese Sub",
+          "path": "/category/chinese-subtitles",
+          "tvType": "Others"
+        },
+        {
+          "name": "English Sub",
+          "path": "/category/english-subtitles",
+          "tvType": "Others"
+        },
+        {
+          "name": "Reducing Mosaic",
+          "path": "/category/reducing-mosaic",
+          "tvType": "Others"
+        },
+        {
+          "name": "日本語",
+          "path": "/ja/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Genre",
+          "path": "/tag",
+          "tvType": "Others"
+        },
+        {
+          "name": "Nasty&Hardcore",
+          "path": "/tag/nastyhardcore",
+          "tvType": "Others"
+        },
+        {
+          "name": "Drama",
+          "path": "/tag/drama",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "Documentary",
+          "path": "/tag/documentary",
+          "tvType": "Documentary"
+        },
+        {
+          "name": "Hatano Yui",
+          "path": "/category/cast/hatano-yui",
+          "tvType": "Others"
+        },
+        {
+          "name": "Shinoda Yuu",
+          "path": "/category/cast/shinoda-yuu",
+          "tvType": "Others"
+        },
+        {
+          "name": "Iioka Kanako",
+          "path": "/category/cast/iioka-kanako",
+          "tvType": "Others"
+        },
+        {
+          "name": "Hamasaki Mao",
+          "path": "/category/cast/hamasaki-mao",
+          "tvType": "Others"
+        },
+        {
+          "name": "Ootsuki Hibiki",
+          "path": "/category/cast/ootsuki-hibiki",
+          "tvType": "Others"
+        },
+        {
+          "name": "Matsumoto Ichika",
+          "path": "/category/cast/matsumoto-ichika",
+          "tvType": "Others"
+        },
+        {
+          "name": "Misono Waka",
+          "path": "/category/cast/misono-waka",
+          "tvType": "Others"
+        },
+        {
+          "name": "Yayoi Mizuki",
+          "path": "/category/cast/yayoi-mizuki",
+          "tvType": "Others"
+        },
+        {
+          "name": "Minasuki Hikaru",
+          "path": "/category/cast/minatsuki-hikaru",
+          "tvType": "Others"
+        },
+        {
+          "name": "Julia",
+          "path": "/category/cast/julia",
+          "tvType": "Others"
+        },
+        {
+          "name": "Tenma Yui",
+          "path": "/category/cast/tenma-yui",
+          "tvType": "Others"
+        },
+        {
+          "name": "AIKA",
+          "path": "/category/cast/aika",
+          "tvType": "Others"
+        },
+        {
+          "name": "Hasumi Kurea",
+          "path": "/category/cast/hasumi-kurea",
+          "tvType": "Others"
+        },
+        {
+          "name": "Seina Arisa",
+          "path": "/category/cast/seina-arisa",
+          "tvType": "Others"
+        },
+        {
+          "name": "Nagisa Mitsuki",
+          "path": "/category/cast/nagisa-mitsuki",
+          "tvType": "Others"
+        },
+        {
+          "name": "Niimura Akari",
+          "path": "/category/cast/niimura-akari",
+          "tvType": "Others"
+        },
+        {
+          "name": "Mizuno Asahi",
+          "path": "/category/cast/mizuno-asahi",
+          "tvType": "Others"
+        },
+        {
+          "name": "Kobayakawa Reiko",
+          "path": "/category/cast/kobayakawa-reiko",
+          "tvType": "Others"
+        },
+        {
+          "name": "Kazama Yumi",
+          "path": "/category/cast/kazama-yumi",
+          "tvType": "Others"
+        },
+        {
+          "name": "Kuramoto Sumire",
+          "path": "/category/cast/kuramoto-sumire",
+          "tvType": "Others"
+        },
+        {
+          "name": "Kawakami Yuu",
+          "path": "/category/cast/kawakami-yuu",
+          "tvType": "Others"
+        },
+        {
+          "name": "Yoshine Yuria",
+          "path": "/category/cast/yoshine-yuria",
+          "tvType": "Others"
+        },
+        {
+          "name": "Tsuno Miho",
+          "path": "/category/cast/tsuno-miho",
+          "tvType": "Others"
+        },
+        {
+          "name": "Sasaki Aki",
+          "path": "/category/cast/sasaki-aki",
+          "tvType": "Others"
+        },
+        {
+          "name": "Satsuki Ena",
+          "path": "/category/cast/satsuki-ena",
+          "tvType": "Others"
+        },
+        {
+          "name": "Himesaki Hana",
+          "path": "/category/cast/himesaki-hana",
+          "tvType": "Others"
+        },
+        {
+          "name": "Misaki Kanna",
+          "path": "/category/cast/misaki-kanna",
+          "tvType": "Others"
+        },
+        {
+          "name": "Mitani Akari",
+          "path": "/category/cast/mitani-akari",
+          "tvType": "Others"
+        },
+        {
+          "name": "Oshikawa Yuuri",
+          "path": "/category/cast/oshikawa-yuuri",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": "div.post",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-original",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": true,
+        "iframeHosts": [
+          "go.mnaspm.com"
+        ],
+        "playerPattern": "Iframe 嵌套播放器 (go.mnaspm.com)"
+      },
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "listItemSelector": "div.post",
+        "verifiedQuery": "FNS-288",
+        "verifiedCount": 1,
+        "fallbackTemplates": [
+          "/?s={query}",
+          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
+          "/search?q={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}.html"
+        ],
+        "mode": "standard"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "仅捕获到样片/短片或疑似广告 (6/6 条，最长 0:06)，建议在内置浏览器播放正片后再回填"
+    },
+    {
+      "name": "MissAV",
+      "internalName": "MissAVProvider",
+      "mainUrl": "https://missav.ws",
+      "language": "en",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Others"
+      ],
+      "searchUrlTemplate": "/search/{query}",
+      "categories": [
+        {
+          "name": "English subtitle",
+          "path": "/dm24/en/english-subtitle",
+          "tvType": "Others"
+        },
+        {
+          "name": "Uncensored leak",
+          "path": "/dm817/en/uncensored-leak",
+          "tvType": "Others"
+        },
+        {
+          "name": "VR",
+          "path": "/en/genres/VR",
+          "tvType": "Others"
+        },
+        {
+          "name": "Korean Live",
+          "path": "/en/klive",
+          "tvType": "Live"
+        },
+        {
+          "name": "Chinese Live",
+          "path": "/en/clive",
+          "tvType": "Live"
+        }
+      ],
+      "selectors": {
+        "listItem": "article, .video-item, .movie-card",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [
+          "go.mayzaent.com"
+        ],
+        "playerPattern": "实测可播 (direct-scan + dean-edwards-packer + browser-network-sniff)"
+      },
+      "requiresWebView": true,
+      "extractionStrategy": "WebView Chromium 极速渲染提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "listItemSelector": "div.thumbnail",
+        "verifiedQuery": "Misaki",
+        "verifiedCount": 10,
+        "detailUrlPattern": "/watch/{id}.html",
+        "fallbackTemplates": [
+          "/search?q={query}",
+          "/?s={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}.html",
+          "/search.html?wd={query}"
+        ],
+        "mode": "standard",
+        "autoCookie": "user_uuid=8f6913eb-459e-4623-9c9b-a3c9c7e37fa2"
+      }
+    },
+    {
+      "name": "JavGG",
+      "internalName": "JavGGProvider",
+      "mainUrl": "https://javgg.net",
+      "language": "en",
+      "cmsType": "WordPress / DooPlay",
+      "tvTypes": [
+        "Others"
+      ],
+      "searchUrlTemplate": "/search/{query}",
+      "categories": [
+        {
+          "name": "English Subtitle",
+          "path": "/tag/english-subtitle/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Uncensored Leak",
+          "path": "/tag/uncensored-leak/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Censored",
+          "path": "/tag/censored/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Chinese Subtitle",
+          "path": "/tag/chinese-subtitle/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Genre",
+          "path": "/genre/",
+          "tvType": "Others"
+        },
+        {
+          "name": "LTX",
+          "path": "/tag/ltx/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Category",
+          "path": "/tag/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Chinese Porn",
+          "path": "/tag/chinese-porn/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Reduce Mosaic",
+          "path": "/tag/reduce-mosaic/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Drama",
+          "path": "/genre/drama/",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "All Series",
+          "path": "/label/",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "Creampie",
+          "path": "/genre/creampie/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Featured Actress",
+          "path": "/genre/featured-actress/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Big Tits",
+          "path": "/genre/big-tits/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Hi-Def",
+          "path": "/genre/hi-def/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Married Woman",
+          "path": "/genre/married-woman/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Beautiful Girl",
+          "path": "/genre/beautiful-girl/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Solowork",
+          "path": "/genre/solowork/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Sample Video",
+          "path": "/genre/sample-video/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Mature Woman",
+          "path": "/genre/mature-woman/",
+          "tvType": "Others"
+        },
+        {
+          "name": "High Definition",
+          "path": "/genre/high-definition/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Slender",
+          "path": "/genre/slender/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Slut",
+          "path": "/genre/slut/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Big breasts",
+          "path": "/genre/big-breasts/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Blowjob",
+          "path": "/genre/blowjob/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Squirting",
+          "path": "/genre/squirting/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Standalone Work",
+          "path": "/genre/standalone-work/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Cowgirl",
+          "path": "/genre/cowgirl/",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": "article.item, .items article, .ml-item, .film-item, .flw-item, .TPost, .TPostMv",
+        "title": ".data h3 a, .mli-info h2, .film-name a, .Title, h3 a, h2 a",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".quality, .rating, .tick-item, .mli-eps, .Qlty",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "实测可播 (direct-scan + embed data-api (ab=0) + POST /api/stream)"
+      },
+      "extractionStrategy": "WebView Chromium 极速渲染提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "verifiedQuery": "SDJS-394",
         "verifiedCount": 2,
+        "listItemSelector": ".result-item",
+        "autoCookie": "_ga=GA1.1.841330571.1798029999",
         "mode": "standard",
         "fallbackTemplates": [
-          "/search/-------------.html?wd={query}",
-          "/search/{query}-----.html",
-          "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
-          "/api.php/provide/vod/?ac=detail&wd={query}",
-          "/vodsearch/{query}-------------.html",
-          "/vodsearch/{query}------------.html"
+          "/?s={query}",
+          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
+          "/search?q={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}.html"
         ]
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (3 条正片 / 3 条线路) · 最佳：详情页嵌入 POST /api/stream · 1080p · 可播 · 时长 2:25:04 · 871 分片 · MPEG-TS (0x47) · 伪装 MIME (font/woff)"
+    },
+    {
+      "name": "SNOS",
+      "internalName": "SNOSProvider",
+      "mainUrl": "https://ogbnequ.store",
+      "language": "zh",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Movie",
+        "TvSeries"
+      ],
+      "searchUrlTemplate": "/search?q={query}",
+      "categories": [
+        {
+          "name": "最新更新",
+          "path": "/",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": "article, .video-item, .movie-card",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "HTML5 <video> MP4 源标签提取"
+      },
+      "requiresWebView": true,
+      "extractionStrategy": "HTML 源码 + WebViewResolver 嗅探兜底",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": false,
+        "paramName": "q"
       }
     }
   ]
