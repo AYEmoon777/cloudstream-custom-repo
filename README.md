@@ -18,7 +18,7 @@
 本仓库已内置官方 CloudStream 3 Gradle 模板（`settings.gradle.kts`、`build.gradle.kts`、`gradle.properties`、`module-hashes.json`、`@CloudstreamPlugin` 入口及 `.github/workflows/build.yml`）。
 每次推送后，GitHub Actions 会自动对比 `module-hashes.json` 与 `builds` 分支缓存：**仅重新编译有改动的站点模块，未改动的站点直接复用已有 `.cs3` 插件且不递增版本号**。等待 Actions 变为绿色后，即可在 CloudStream 安卓版中通过上方 `repo.json` 地址直接导入安装使用。
 
-## 已包含站点 (7)
+## 已包含站点 (9)
 
 - **javct.net** (`JavctNetProvider` v3) — https://javct.net
 - **JAVCC.ME** (`JAVCCMEProvider` v3) — https://javcc.me
@@ -27,3 +27,5 @@
 - **Javsaga** (`JavsagaProvider` v3) — https://javsaga.ninja
 - **JavGG** (`JavGGProvider` v3) — https://javgg.net
 - **MissAV** (`MissAVProvider` v3) — https://missav.ws
+- **剧圈圈在线** (`JqqzxProvider` v1) — https://www.jqqzx.one
+- **无码AV/日本AV线看** (`KanavProvider` v1) — https://kanav.ad

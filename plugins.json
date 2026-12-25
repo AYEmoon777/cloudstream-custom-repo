@@ -132,5 +132,45 @@
     "description": "One day, a friend asked me to go look for a couple making out on the train. The next day, I boarded the train, half-skeptical, but there really was a woman",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/MissAVProvider.cs3",
     "name": "MissAV"
+  },
+  {
+    "iconUrl": "https://p1.meituan.net/csc/f28ee831eca320f172924e0e9a072de24286.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 18180,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime"
+    ],
+    "version": 1,
+    "internalName": "JqqzxProvider",
+    "description": "剧圈圈（jqqzx.com）,在线免费看,每天更新热门剧集、电影,高清无广告蓝光1080P画质在线播放,流畅秒播不卡顿!",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JqqzxProvider.cs3",
+    "name": "剧圈圈在线"
+  },
+  {
+    "iconUrl": "https://kanav.ad/template/YS008/html/style/images/favicon.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 22380,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Others"
+    ],
+    "version": 1,
+    "internalName": "KanavProvider",
+    "description": "免费高清 AV 在线看，无需下载，高速播放没有延迟，每日更新，开始播放后不会再有广告，支援任何装置包括手机，电脑及智能电视。",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KanavProvider.cs3",
+    "name": "无码AV/日本AV线看"
   }
 ]

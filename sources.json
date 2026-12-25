@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:12:37.052Z",
+  "generatedAt": "2026-12-25T17:52:57.961Z",
   "repository": {
     "name": "海外/成人库",
     "description": "按独立分类隔离管理的海外/成人站点仓库",
@@ -343,8 +343,8 @@
         "responseType": "html",
         "verified": true,
         "listItemSelector": ".movie-card",
-        "verifiedQuery": "Love",
-        "verifiedCount": 19,
+        "verifiedQuery": "102026",
+        "verifiedCount": 9,
         "detailUrlPattern": "/{id}",
         "fallbackTemplates": [
           "/?s={query}",
@@ -940,6 +940,203 @@
       },
       "verifiedPlayable": true,
       "playbackSummary": "实测可播 (2 条正片 / 2 条线路) · 最佳：WebView Resource 监控 · 内置浏览器已捕获（直连测速受限 HTTP 403，可点「预览试播」播放）"
+    },
+    {
+      "name": "剧圈圈在线",
+      "internalName": "JqqzxProvider",
+      "mainUrl": "https://www.jqqzx.one",
+      "language": "zh",
+      "cmsType": "MacCMS / 苹果CMS",
+      "tvTypes": [
+        "Movie",
+        "TvSeries",
+        "Anime"
+      ],
+      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
+      "categories": [
+        {
+          "name": "电影dianying",
+          "path": "/type/dianying.html",
+          "tvType": "Movie"
+        },
+        {
+          "name": "剧集juji",
+          "path": "/type/juji.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "综艺zongyi",
+          "path": "/type/zongyi.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "动漫dongman",
+          "path": "/type/dongman.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "正片 战争迷雾",
+          "path": "/vod/68148.html",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": ".module-item",
+        "title": ".module-poster-item-title, .module-card-item-title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-original",
+        "badge": ".module-item-note",
+        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": false,
+        "iframeHosts": [],
+        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+      },
+      "searchTemplateLocked": true,
+      "extractionStrategy": "HTML 源码 DOM 选择器提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "json",
+        "verified": true,
+        "detailUrlPattern": "/vod/{id}.html",
+        "verifiedQuery": "复仇者联盟",
+        "verifiedCount": 6,
+        "mode": "standard",
+        "fallbackTemplates": []
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "内置浏览器实时捕获 1 条候选流（正在校验真实可播性与延迟）"
+    },
+    {
+      "name": "无码AV/日本AV线看",
+      "internalName": "KanavProvider",
+      "mainUrl": "https://kanav.ad",
+      "language": "zh",
+      "cmsType": "MacCMS / 苹果CMS",
+      "tvTypes": [
+        "Others"
+      ],
+      "searchUrlTemplate": "index.php/vod/search.html?wd={query}+&by=time_add",
+      "categories": [
+        {
+          "name": "日韩有码",
+          "path": "/index.php/vod/type/id/2.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "日韩无码",
+          "path": "/index.php/vod/type/id/3.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "国产AV",
+          "path": "/index.php/vod/type/id/4.html",
+          "tvType": "AsianDrama"
+        },
+        {
+          "name": "动漫番剧",
+          "path": "/index.php/vod/type/id/20.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "里番",
+          "path": "/index.php/vod/type/id/25.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "Motion Anime",
+          "path": "/index.php/vod/type/id/27.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "3D动画",
+          "path": "/index.php/vod/type/id/28.html",
+          "tvType": "Cartoon"
+        },
+        {
+          "name": "热门影片",
+          "path": "/index.php/label/hot.html",
+          "tvType": "Movie"
+        },
+        {
+          "name": "中文字幕",
+          "path": "/index.php/vod/type/id/1.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "流出自拍",
+          "path": "/index.php/vod/type/id/22.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "自拍泄密",
+          "path": "/index.php/vod/type/id/30.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "探花约炮",
+          "path": "/index.php/vod/type/id/31.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "主播录制",
+          "path": "/index.php/vod/type/id/32.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "泡面番",
+          "path": "/index.php/vod/type/id/26.html",
+          "tvType": "Others"
+        },
+        {
+          "name": "同人作品",
+          "path": "/index.php/vod/type/id/29.html",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": ".video-card, .movie-card, .video-item, .movie-item, .media-card, .card",
+        "title": "h3, h4, .title, .name, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-original",
+        "badge": ".duration, .quality, .badge, .meta, .tag",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "实测可播 (browser-network-sniff)"
+      },
+      "homePageUrl": "https://kanav.ad/index.php/vod/show/by/time_add/id/3/page/2.html",
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "json",
+        "verified": false,
+        "verifiedQuery": "110226-001",
+        "verifiedCount": 1,
+        "detailUrlPattern": "/vod/{id}.html",
+        "autoCookie": "UGVyc2lzdFN0b3JhZ2U=%7B%7D",
+        "mode": "standard",
+        "fallbackTemplates": [
+          "/api.php/provide/vod/?ac=detail&wd={query}",
+          "/vodsearch/{query}-------------.html",
+          "/search/{query}-------------.html",
+          "/vodsearch/{query}------------.html",
+          "/index.php/vod/search.html?wd={query}",
+          "/index.php/vod/search/wd/{query}.html"
+        ]
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (3 条正片 / 6 条线路) · 最佳：Android WebView 后台抓流 · 可播 · 时长 1:00:26 · 475 分片 · MPEG-TS (0x47) 标准分片"
     }
   ]
 }
