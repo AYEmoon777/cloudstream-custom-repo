@@ -1,0 +1,8 @@
+{
+  "name": "海外/成人库",
+  "description": "按独立分类隔离管理的海外/成人站点仓库",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/plugins.json"
+  ]
+}

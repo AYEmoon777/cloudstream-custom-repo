@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "rootHash": "5e89b59d5d909b455f1f78af131ccf4f7fd52581dd1cbe4411162395cfeee1a2",
+  "modules": {
+    "JavctNetProvider": "50621c0875ee2c2baa4dc7da0a94f789ddbcdf017dab30643127def61ad62f4b",
+    "JAVCCMEProvider": "6ea4bd776eef6e30ce2eca545fb56e4247ce9fd143246becb1823e7ae15bb310",
+    "SEXTBNETProvider": "695f99068a07d84d116163d4ddd31b8c53474138682b63c2c2e48d356d083d9a",
+    "JustAMomentProvider": "1401840d7b3aaadd2e85cbf3814325d9d66c746ce4fcc940e8fe74d0d33f6601",
+    "JavsagaProvider": "91a6e139af5cec9604ba0b50a7a73c75fa60da2a53f438e04e26ca8abb40fda4",
+    "JavGGProvider": "c929891edde9b37b3b9e37d150d8a764da8d4e507c078bee902fb75169633932",
+    "MissAVProvider": "94ddd5fa000eff4a5bbe73763619e4b870b72fc49f044146ce961658170d20ed",
+    "JqqzxProvider": "7e3d0b353ab89a81ec44c1b61e18d06c89e6d40fa69ec9e97c4f274601afeac2",
+    "KanavProvider": "674a61ca2bbe7712374535cb9ef8c5d89f26a0341b3fae668d107100545c34d6"
+  },
+  "syncHash": "2c14ced248e1ccd9e5abe18e1a08834a5311515207a1af110644b6a50ff60bcc"
+}
