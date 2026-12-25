@@ -40,7 +40,7 @@ class JavsagaProvider : MainAPI() {
     override var lang = "en"
     override val hasMainPage = true
     override val hasQuickSearch = true
-    override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries, TvType.Documentary)
+    override val supportedTypes = setOf(TvType.Movie, TvType.Others, TvType.TvSeries)
 
     private data class PageResult(
         val url: String,
@@ -1581,17 +1581,17 @@ class JavsagaProvider : MainAPI() {
 
         // Stage 1: Compact, CMS-prioritized GET HTML/JSON search endpoints (strict 8s timeout)
         val candidateTemplates = listOf(
-            "/search/{query}",
             "/?s={query}",
-            "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
             "/search?q={query}",
-            "/search?wd={query}",
             "/search?keyword={query}",
-            "/search/{query}.html"
+            "/search/{query}",
+            "/index.php/vod/search.html?wd={query}",
+            "/vodsearch/{query}-------------.html",
+            "/search/{query}-------------.html"
         ).distinct()
 
         for (template in candidateTemplates) {
-            if ("GET" == "POST" && template == "/search/{query}") continue
+            if ("GET" == "POST" && template == "/?s={query}") continue
             try {
                 val searchUrl = buildSearchUrl(template, trimmed)
                 val page = safeGet(searchUrl, timeout = 8L)

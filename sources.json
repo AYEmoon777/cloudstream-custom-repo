@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T20:58:26.514Z",
+  "generatedAt": "2026-12-25T10:05:12.023Z",
   "repository": {
     "name": "海外/成人库",
     "description": "按独立分类隔离管理的海外/成人站点仓库",
@@ -16,7 +16,7 @@
       "tvTypes": [
         "Others"
       ],
-      "searchUrlTemplate": "/search/{query}",
+      "searchUrlTemplate": "/ajax/search",
       "categories": [
         {
           "name": "Latest Update",
@@ -65,23 +65,18 @@
         "iframeHosts": [],
         "playerPattern": "实测可播 (POST /ajax/player (base64-xor) + dean-edwards-packer + embed data-api (ab=0))"
       },
+      "searchTemplateLocked": true,
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
-        "method": "GET",
-        "responseType": "html",
+        "method": "POST",
+        "responseType": "json",
         "verified": true,
-        "verifiedQuery": "waaa-323",
-        "verifiedCount": 2,
+        "verifiedQuery": "ltx",
+        "verifiedCount": 10,
         "detailUrlPattern": "/v/{id}",
-        "fallbackTemplates": [
-          "/search?q={query}",
-          "/ajax/search",
-          "/api/search",
-          "/search?wd={query}",
-          "/search?keyword={query}",
-          "/search/{query}.html"
-        ],
-        "mode": "standard"
+        "fallbackTemplates": [],
+        "mode": "standard",
+        "paramName": "q"
       },
       "dynamicPlayer": {
         "endpoint": "/ajax/player",
@@ -99,76 +94,9 @@
         "nextKeyField": "next_pk",
         "serverButtonSelector": ".switch-source[data-source]",
         "sourceMode": "inline"
-      }
-    },
-    {
-      "name": "爱迪影视",
-      "internalName": "AidiProvider",
-      "mainUrl": "https://aidi.tv",
-      "language": "zh",
-      "cmsType": "MacCMS / 苹果CMS (海螺/首涂)",
-      "tvTypes": [
-        "Movie",
-        "TvSeries",
-        "Anime",
-        "Documentary",
-        "AsianDrama",
-        "Cartoon",
-        "Live",
-        "Others"
-      ],
-      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
-      "categories": [
-        {
-          "name": "电影",
-          "path": "/movie/",
-          "tvType": "Movie"
-        },
-        {
-          "name": "剧集",
-          "path": "/tv/",
-          "tvType": "TvSeries"
-        },
-        {
-          "name": "动漫",
-          "path": "/anime/",
-          "tvType": "Anime"
-        }
-      ],
-      "selectors": {
-        "listItem": ".hl-list-item, .public-list-box, .pack-ykpack",
-        "title": ".hl-item-title a, .public-list-subtitle, .pack-title a, a[title]",
-        "link": "a[href]",
-        "poster": ".hl-lazy, .lazy, img",
-        "posterAttr": "data-src",
-        "badge": ".hl-pic-text, .public-list-prb, .pack-prb",
-        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
-        "playerIframe": "iframe[src], video source[src]"
       },
-      "streamHints": {
-        "hasM3u8": false,
-        "hasMp4": true,
-        "iframeHosts": [],
-        "playerPattern": "HTML5 <video> MP4 源标签提取"
-      },
-      "extractionStrategy": "HTML 源码 DOM 选择器提取",
-      "searchConfig": {
-        "method": "GET",
-        "responseType": "json",
-        "verified": true,
-        "verifiedQuery": "模范出租",
-        "verifiedCount": 3,
-        "detailUrlPattern": "/tv/{id}.html",
-        "fallbackTemplates": [
-          "/vodsearch/{query}-------------.html",
-          "/vodsearch/-------------.html?wd={query}",
-          "/search/wd/%E8%A1%8C%E5%B0%B8%E8%B5%B0%E8%82%89.html?wd={query}",
-          "/search/wd/%E8%A1%8C%E5%B0%B8%E8%B5%B0%E8%82%89/{query}.html",
-          "/search/wd/%E6%B5%B7%E8%B4%BC%E7%8E%8B.html?wd={query}",
-          "/search/wd/%E6%B5%B7%E8%B4%BC%E7%8E%8B/{query}.html"
-        ],
-        "mode": "standard"
-      }
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：FL · 720p · 可播 · 时长 2:01:21 · 728 分片 · MPEG-TS (0x47) 标准分片"
     },
     {
       "name": "JAVCC.ME",
@@ -179,7 +107,7 @@
       "tvTypes": [
         "Others"
       ],
-      "searchUrlTemplate": "/search/{query}",
+      "searchUrlTemplate": "/search/{query}.html",
       "categories": [
         {
           "name": "Censored",
@@ -214,33 +142,28 @@
       },
       "streamHints": {
         "hasM3u8": true,
-        "hasMp4": false,
+        "hasMp4": true,
         "iframeHosts": [
           "pxdrop.lijit.com"
         ],
-        "playerPattern": "实测可播 (rocket-lazyload-b64 + reversed-b64-xor-servers + cryptojs-json-aes)"
+        "playerPattern": "实测可播 (browser-network-sniff)"
       },
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
         "verified": true,
         "listItemSelector": ".thumb-block",
-        "verifiedQuery": "MIST-536-RM",
-        "verifiedCount": 1,
+        "verifiedQuery": "Love",
+        "verifiedCount": 12,
         "detailUrlPattern": "/{id}",
-        "fallbackTemplates": [
-          "/?s={query}",
-          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-          "/ajax/search",
-          "/api/search",
-          "/search?q={query}",
-          "/search?wd={query}"
-        ],
+        "fallbackTemplates": [],
         "mode": "standard"
       },
       "verifiedPlayable": true,
-      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：详情页嵌入 · 720p · 可播 · 时长 3:07:59 · 1128 分片 · BMP 伪装头部 (+58B) 包裹 MPEG-TS 流"
+      "playbackSummary": "实测可播 (1 条正片 / 2 条线路) · 最佳：WebView API JSON 抓流 · 720p · 可播 · 时长 1:15:37 · 1513 分片 · MPEG-TS (0x47) · 伪装 MIME (text/css)"
     },
     {
       "name": "SEXTB.NET",
@@ -413,22 +336,23 @@
         ],
         "playerPattern": "实测可播 (POST /ajax/player (base64-xor) + dean-edwards-packer)"
       },
+      "searchTemplateLocked": true,
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
         "verified": true,
         "listItemSelector": ".movie-card",
-        "verifiedQuery": "ltx",
-        "verifiedCount": 9,
+        "verifiedQuery": "Love",
+        "verifiedCount": 19,
         "detailUrlPattern": "/{id}",
         "fallbackTemplates": [
-          "/ajax/suggest?mid=1&wd={query}&limit=20",
           "/?s={query}",
-          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-          "/ajax/search",
-          "/api/search",
-          "/search?q={query}"
+          "/search?q={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}.html",
+          "/search.html?wd={query}"
         ],
         "mode": "standard"
       },
@@ -453,17 +377,17 @@
         "sourceMode": "script"
       },
       "verifiedPlayable": true,
-      "playbackSummary": "实测可播 (1 条正片 / 2 条线路) · 最佳：F4 HLS-API · 720p · 可播 · 时长 2:26:49 · 1762 分片 · MPEG-TS (0x47) · 伪装 MIME (image/png)"
+      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：FL · 720p · 可播 · 时长 3:40:49 · 1325 分片 · MPEG-TS (0x47) 标准分片"
     },
     {
-      "name": "Just a moment...",
+      "name": "https://javfc2.xyz",
       "internalName": "JustAMomentProvider",
       "mainUrl": "https://javfc2.xyz",
       "language": "en",
       "cmsType": "通用视频站",
       "tvTypes": [
-        "Movie",
-        "TvSeries"
+        "Others",
+        "Live"
       ],
       "searchUrlTemplate": "/search?keyword={query}",
       "categories": [
@@ -489,27 +413,22 @@
         "iframeHosts": [],
         "playerPattern": "实测可播 (browser-network-sniff)"
       },
+      "searchTemplateLocked": true,
       "requiresWebView": true,
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
         "verified": true,
         "listItemSelector": "article, .video-item, .movie-card",
-        "verifiedQuery": "FC2PPV 5027276 An 18-year-old girl gets seduced just in time for the New Year. With soft, full, F-cup breasts, she’s gua",
-        "verifiedCount": 0,
+        "verifiedQuery": "FC2PPV",
+        "verifiedCount": 24,
         "detailUrlPattern": "/watch/{id}.html",
-        "fallbackTemplates": [
-          "/search?q={query}",
-          "/?s={query}",
-          "/search/{query}",
-          "/search?wd={query}",
-          "/search/{query}.html",
-          "/search.html?wd={query}"
-        ],
-        "autoCookie": "UGVyc2lzdFN0b3JhZ2U=%7B%7D"
+        "fallbackTemplates": [],
+        "autoCookie": "UGVyc2lzdFN0b3JhZ2U=%7B%7D",
+        "mode": "standard"
       },
       "verifiedPlayable": true,
-      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：WebView Video.js 运行时 · 可播 · 时长 1:33:16 · 560 分片 · BMP 伪装头部 (+58B) 包裹 MPEG-TS 流"
+      "playbackSummary": "后台静默抓流成功：1 条可用正片 · 直链 907ms"
     },
     {
       "name": "Javsaga",
@@ -518,10 +437,9 @@
       "language": "en",
       "cmsType": "通用视频站",
       "tvTypes": [
-        "TvSeries",
-        "Documentary"
+        "Others"
       ],
-      "searchUrlTemplate": "/search/{query}",
+      "searchUrlTemplate": "/?s={query}",
       "categories": [
         {
           "name": "Amateur",
@@ -735,109 +653,27 @@
         "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
       },
       "streamHints": {
-        "hasM3u8": false,
+        "hasM3u8": true,
         "hasMp4": true,
         "iframeHosts": [
           "go.mnaspm.com"
         ],
-        "playerPattern": "Iframe 嵌套播放器 (go.mnaspm.com)"
+        "playerPattern": "实测可播 (browser-network-sniff)"
       },
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
         "verified": true,
         "listItemSelector": "div.post",
-        "verifiedQuery": "FNS-288",
-        "verifiedCount": 1,
-        "fallbackTemplates": [
-          "/?s={query}",
-          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-          "/search?q={query}",
-          "/search?wd={query}",
-          "/search?keyword={query}",
-          "/search/{query}.html"
-        ],
+        "verifiedQuery": "Love",
+        "verifiedCount": 10,
+        "fallbackTemplates": [],
         "mode": "standard"
       },
       "verifiedPlayable": true,
-      "playbackSummary": "仅捕获到样片/短片或疑似广告 (6/6 条，最长 0:06)，建议在内置浏览器播放正片后再回填"
-    },
-    {
-      "name": "MissAV",
-      "internalName": "MissAVProvider",
-      "mainUrl": "https://missav.ws",
-      "language": "en",
-      "cmsType": "通用视频站",
-      "tvTypes": [
-        "Others"
-      ],
-      "searchUrlTemplate": "/search/{query}",
-      "categories": [
-        {
-          "name": "English subtitle",
-          "path": "/dm24/en/english-subtitle",
-          "tvType": "Others"
-        },
-        {
-          "name": "Uncensored leak",
-          "path": "/dm817/en/uncensored-leak",
-          "tvType": "Others"
-        },
-        {
-          "name": "VR",
-          "path": "/en/genres/VR",
-          "tvType": "Others"
-        },
-        {
-          "name": "Korean Live",
-          "path": "/en/klive",
-          "tvType": "Live"
-        },
-        {
-          "name": "Chinese Live",
-          "path": "/en/clive",
-          "tvType": "Live"
-        }
-      ],
-      "selectors": {
-        "listItem": "article, .video-item, .movie-card",
-        "title": "h3, h2, .title, a[title]",
-        "link": "a[href]",
-        "poster": "img",
-        "posterAttr": "src",
-        "badge": ".badge, .quality, .note",
-        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
-        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
-      },
-      "streamHints": {
-        "hasM3u8": true,
-        "hasMp4": true,
-        "iframeHosts": [
-          "go.mayzaent.com"
-        ],
-        "playerPattern": "实测可播 (direct-scan + dean-edwards-packer + browser-network-sniff)"
-      },
-      "requiresWebView": true,
-      "extractionStrategy": "WebView Chromium 极速渲染提取",
-      "searchConfig": {
-        "method": "GET",
-        "responseType": "html",
-        "verified": true,
-        "listItemSelector": "div.thumbnail",
-        "verifiedQuery": "Misaki",
-        "verifiedCount": 10,
-        "detailUrlPattern": "/watch/{id}.html",
-        "fallbackTemplates": [
-          "/search?q={query}",
-          "/?s={query}",
-          "/search?wd={query}",
-          "/search?keyword={query}",
-          "/search/{query}.html",
-          "/search.html?wd={query}"
-        ],
-        "mode": "standard",
-        "autoCookie": "user_uuid=8f6913eb-459e-4623-9c9b-a3c9c7e37fa2"
-      }
+      "playbackSummary": "测速校验完成：1 条可用正片 / 共 1 条 · 最快直链 3.48s"
     },
     {
       "name": "JavGG",
@@ -1005,46 +841,66 @@
         "hasM3u8": true,
         "hasMp4": true,
         "iframeHosts": [],
-        "playerPattern": "实测可播 (direct-scan + embed data-api (ab=0) + POST /api/stream)"
+        "playerPattern": "实测可播 (browser-network-sniff)"
       },
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
       "extractionStrategy": "WebView Chromium 极速渲染提取",
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
         "verified": true,
-        "verifiedQuery": "SDJS-394",
+        "verifiedQuery": "FNS-288",
         "verifiedCount": 2,
         "listItemSelector": ".result-item",
         "autoCookie": "_ga=GA1.1.841330571.1798029999",
         "mode": "standard",
-        "fallbackTemplates": [
-          "/?s={query}",
-          "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-          "/search?q={query}",
-          "/search?wd={query}",
-          "/search?keyword={query}",
-          "/search/{query}.html"
-        ]
+        "fallbackTemplates": [],
+        "detailUrlPattern": "/jav/{id}"
       },
       "verifiedPlayable": true,
-      "playbackSummary": "实测可播 (3 条正片 / 3 条线路) · 最佳：详情页嵌入 POST /api/stream · 1080p · 可播 · 时长 2:25:04 · 871 分片 · MPEG-TS (0x47) · 伪装 MIME (font/woff)"
+      "playbackSummary": "实测可播 (2 条正片 / 5 条线路) · 最佳：WebView Resource 监控 · 720p · 可播 · 时长 2:40:34 · 1927 分片 · MPEG-TS (0x47) · 伪装 MIME (image/png)"
     },
     {
-      "name": "SNOS",
-      "internalName": "SNOSProvider",
-      "mainUrl": "https://ogbnequ.store",
-      "language": "zh",
+      "name": "MissAV",
+      "internalName": "MissAVProvider",
+      "mainUrl": "https://missav.ws",
+      "language": "en",
       "cmsType": "通用视频站",
       "tvTypes": [
-        "Movie",
-        "TvSeries"
+        "Others"
       ],
-      "searchUrlTemplate": "/search?q={query}",
+      "searchUrlTemplate": "/en/search/{query}",
       "categories": [
         {
-          "name": "最新更新",
-          "path": "/",
-          "tvType": "Movie"
+          "name": "English subtitle",
+          "path": "/dm24/en/english-subtitle",
+          "tvType": "Others"
+        },
+        {
+          "name": "Uncensored leak",
+          "path": "/dm817/en/uncensored-leak",
+          "tvType": "Others"
+        },
+        {
+          "name": "VR",
+          "path": "/en/genres/VR",
+          "tvType": "Others"
+        },
+        {
+          "name": "Korean Live",
+          "path": "/en/klive",
+          "tvType": "Live"
+        },
+        {
+          "name": "Chinese Live",
+          "path": "/en/clive",
+          "tvType": "Live"
+        },
+        {
+          "name": "日本語",
+          "path": "/ja/dldss-585",
+          "tvType": "Others"
         }
       ],
       "selectors": {
@@ -1060,17 +916,100 @@
       "streamHints": {
         "hasM3u8": true,
         "hasMp4": true,
-        "iframeHosts": [],
-        "playerPattern": "HTML5 <video> MP4 源标签提取"
+        "iframeHosts": [
+          "s.pine-harbor.shop",
+          "creative.mavrtracktor.com",
+          "go.mayzaent.com",
+          "creative.myavlive.com"
+        ],
+        "playerPattern": "HLS (.m3u8) 直链正则提取"
       },
+      "homePageUrl": "https://missav.ws/dm265/en",
+      "searchTemplateLocked": true,
       "requiresWebView": true,
       "extractionStrategy": "HTML 源码 + WebViewResolver 嗅探兜底",
       "searchConfig": {
         "method": "GET",
         "responseType": "html",
-        "verified": false,
-        "paramName": "q"
-      }
+        "verified": true,
+        "verifiedQuery": "girl",
+        "verifiedCount": 1,
+        "fallbackTemplates": [],
+        "detailUrlPattern": "/{id}",
+        "mode": "standard"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (2 条正片 / 2 条线路) · 最佳：WebView Resource 监控 · 内置浏览器已捕获（直连测速受限 HTTP 403，可点「预览试播」播放）"
+    },
+    {
+      "name": "剧圈圈在线",
+      "internalName": "JqqzxProvider",
+      "mainUrl": "https://www.jqqzx.one",
+      "language": "zh",
+      "cmsType": "MacCMS / 苹果CMS",
+      "tvTypes": [
+        "Movie",
+        "TvSeries",
+        "Anime"
+      ],
+      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
+      "categories": [
+        {
+          "name": "电影dianying",
+          "path": "/type/dianying.html",
+          "tvType": "Movie"
+        },
+        {
+          "name": "剧集juji",
+          "path": "/type/juji.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "综艺zongyi",
+          "path": "/type/zongyi.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "动漫dongman",
+          "path": "/type/dongman.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "正片 战争迷雾",
+          "path": "/vod/68148.html",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": ".module-item",
+        "title": ".module-poster-item-title, .module-card-item-title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-original",
+        "badge": ".module-item-note",
+        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": false,
+        "iframeHosts": [],
+        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+      },
+      "searchTemplateLocked": true,
+      "extractionStrategy": "HTML 源码 DOM 选择器提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "json",
+        "verified": true,
+        "detailUrlPattern": "/vod/{id}.html",
+        "verifiedQuery": "新聊斋",
+        "verifiedCount": 1,
+        "mode": "standard",
+        "fallbackTemplates": []
+      },
+      "verifiedPlayable": false,
+      "playbackSummary": "未能在静态或抓流模式中捕获到有效视频流（可能需手动在内置浏览器登录/过人机验证）"
     }
   ]
 }

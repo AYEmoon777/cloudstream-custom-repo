@@ -12,37 +12,11 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "JavctNetProvider",
     "description": "Free JAV online, Download JAV, JAV DVD online, Stream JAV Online Full High Quality always updated daily.",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JavctNetProvider.cs3",
     "name": "javct.net"
-  },
-  {
-    "iconUrl": "https://static.aidicdn.com/logo/favicon.png",
-    "apiVersion": 1,
-    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 16060,
-    "status": 1,
-    "language": "zh",
-    "authors": [
-      "AYEmoon777"
-    ],
-    "tvTypes": [
-      "Movie",
-      "TvSeries",
-      "Anime",
-      "Documentary",
-      "AsianDrama",
-      "Cartoon",
-      "Live",
-      "Others"
-    ],
-    "version": 1,
-    "internalName": "AidiProvider",
-    "description": "爱迪影视分享4K资源,1080P高清,Netflix奈菲最新电影,韩剧,日剧,电视剧,欧美剧,动漫等在线观看。",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/AidiProvider.cs3",
-    "name": "爱迪影视"
   },
   {
     "iconUrl": "https://javcc.me/wp-content/uploads/2026/02/javcc.png",
@@ -57,7 +31,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "JAVCCMEProvider",
     "description": "Watch JAV Online Streaming NEW JAV Censored,เย็ดญี่ปุ่น, JAV Uncensored, JAV Idol, JAV Hentai, Jav Streaming, JAV Porn, Japanese Porn Star every day, JAV Japan XXx AV HD Japanese S",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JAVCCMEProvider.cs3",
@@ -76,7 +50,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "SEXTBNETProvider",
     "description": "The Best Free JAV online, JAV DVD online, Stream JAV Online High Quality always updated daily.",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/SEXTBNETProvider.cs3",
@@ -87,20 +61,20 @@
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
     "fileSize": 15220,
-    "status": 3,
+    "status": 1,
     "language": "en",
     "authors": [
       "AYEmoon777"
     ],
     "tvTypes": [
-      "Movie",
-      "TvSeries"
+      "Others",
+      "Live"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "JustAMomentProvider",
     "description": "Just a moment... 自动提取影视源配置",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JustAMomentProvider.cs3",
-    "name": "Just a moment..."
+    "name": "https://javfc2.xyz"
   },
   {
     "iconUrl": "https://javsaga.ninja/img/favicon.ico",
@@ -113,33 +87,13 @@
       "AYEmoon777"
     ],
     "tvTypes": [
-      "TvSeries",
-      "Documentary"
+      "Others"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "JavsagaProvider",
     "description": "Watch Free HD JAV Streaming Online, The Best Japanese Porn Videos Tube. Uncensored JAV, Censored JAV, Decensored JAV, English Subtitles JAV, High Quality Exclusive JAV Full Movies.",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JavsagaProvider.cs3",
     "name": "Javsaga"
-  },
-  {
-    "iconUrl": "https://missav.ws/img/favicon.ico",
-    "apiVersion": 1,
-    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 16900,
-    "status": 3,
-    "language": "en",
-    "authors": [
-      "AYEmoon777"
-    ],
-    "tvTypes": [
-      "Others"
-    ],
-    "version": 1,
-    "internalName": "MissAVProvider",
-    "description": "Best Japan AV porn site, free forever, high speed, no lag, over 100,000 videos, daily update, no ads while playing video.",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/MissAVProvider.cs3",
-    "name": "MissAV"
   },
   {
     "iconUrl": "https://javgg.net/wp-content/uploads/2020/07/140_Gg_logo_logos-512.png",
@@ -154,17 +108,36 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "JavGGProvider",
     "description": "Watch the latest free JAV videos in HD. Uncensored Japanese porn, English subtitles, and new releases daily on JavGG.net. Fast streaming!",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JavGGProvider.cs3",
     "name": "JavGG"
   },
   {
-    "iconUrl": "https://ogbnequ.store/favicon.ico",
+    "iconUrl": "https://missav.ws/img/favicon.ico",
     "apiVersion": 1,
     "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
-    "fileSize": 15380,
+    "fileSize": 17320,
+    "status": 1,
+    "language": "en",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Others"
+    ],
+    "version": 2,
+    "internalName": "MissAVProvider",
+    "description": "One day, a friend asked me to go look for a couple making out on the train. The next day, I boarded the train, half-skeptical, but there really was a woman",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/MissAVProvider.cs3",
+    "name": "MissAV"
+  },
+  {
+    "iconUrl": "https://p1.meituan.net/csc/f28ee831eca320f172924e0e9a072de24286.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 18180,
     "status": 1,
     "language": "zh",
     "authors": [
@@ -172,12 +145,13 @@
     ],
     "tvTypes": [
       "Movie",
-      "TvSeries"
+      "TvSeries",
+      "Anime"
     ],
     "version": 1,
-    "internalName": "SNOSProvider",
-    "description": "SNOS 自动提取影视源配置",
-    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/SNOSProvider.cs3",
-    "name": "SNOS"
+    "internalName": "JqqzxProvider",
+    "description": "剧圈圈（jqqzx.com）,在线免费看,每天更新热门剧集、电影,高清无广告蓝光1080P画质在线播放,流畅秒播不卡顿!",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JqqzxProvider.cs3",
+    "name": "剧圈圈在线"
   }
 ]

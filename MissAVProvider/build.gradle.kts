@@ -1,10 +1,10 @@
-version = 1
+version = 2
 
 cloudstream {
     language = "en"
-    description = "Best Japan AV porn site, free forever, high speed, no lag, over 100,000 videos, daily update, no ads while playing video."
+    description = "One day, a friend asked me to go look for a couple making out on the train. The next day, I boarded the train, half-skeptical, but there really was a woman"
     authors = listOf("AYEmoon777")
-    status = 3
+    status = 1
     tvTypes = listOf("Others")
     requiresResources = false
     iconUrl = "https://missav.ws/img/favicon.ico"

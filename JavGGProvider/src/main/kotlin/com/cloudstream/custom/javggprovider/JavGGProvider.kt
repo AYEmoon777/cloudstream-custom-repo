@@ -603,7 +603,7 @@ class JavGGProvider : MainAPI() {
     }
 
     private fun buildDetailUrlFromPattern(vodId: String, patternOverride: String? = null): String {
-        val pattern = patternOverride?.takeIf { it.isNotBlank() } ?: "/index.php/vod/detail/id/{id}.html"
+        val pattern = patternOverride?.takeIf { it.isNotBlank() } ?: "/jav/{id}"
         val replaced = when {
             pattern.contains("{id}") -> pattern.replace("{id}", vodId)
             pattern.contains("{code}") -> pattern.replace("{code}", vodId)
@@ -673,11 +673,11 @@ class JavGGProvider : MainAPI() {
         } else {
             rawTitle
         }
-        val hasCustomDetailPattern = !"/index.php/vod/detail/id/{id}.html".equals("/index.php/vod/detail/id/{id}.html", ignoreCase = true)
+        val hasCustomDetailPattern = !"/jav/{id}".equals("/index.php/vod/detail/id/{id}.html", ignoreCase = true)
         val preferCodeAsId = codeField.isNotBlank() && (
-            "/index.php/vod/detail/id/{id}.html".startsWith("/v/", ignoreCase = true) ||
-                "/index.php/vod/detail/id/{id}.html".contains("{code}", ignoreCase = true) ||
-                "/index.php/vod/detail/id/{id}.html".contains("{slug}", ignoreCase = true) ||
+            "/jav/{id}".startsWith("/v/", ignoreCase = true) ||
+                "/jav/{id}".contains("{code}", ignoreCase = true) ||
+                "/jav/{id}".contains("{slug}", ignoreCase = true) ||
                 "".equals("code", ignoreCase = true) ||
                 "".equals("slug", ignoreCase = true)
             )
@@ -687,9 +687,9 @@ class JavGGProvider : MainAPI() {
             preferCodeAsId -> buildDetailUrlFromPattern(codeField, rootUrlPattern)
             codeField.isNotBlank() && !hasCustomDetailPattern -> fixUrl("/v/$codeField")
             effectiveId.isNotBlank() && (
-                "/index.php/vod/detail/id/{id}.html".contains("{id}") ||
-                    "/index.php/vod/detail/id/{id}.html".contains("{code}") ||
-                    "/index.php/vod/detail/id/{id}.html".contains("{slug}")
+                "/jav/{id}".contains("{id}") ||
+                    "/jav/{id}".contains("{code}") ||
+                    "/jav/{id}".contains("{slug}")
                 ) -> buildDetailUrlFromPattern(effectiveId, rootUrlPattern)
             codeField.isNotBlank() -> fixUrl("/v/$codeField")
             vodId.isNotBlank() -> buildDetailUrlFromPattern(vodId, rootUrlPattern)
@@ -1583,11 +1583,7 @@ class JavGGProvider : MainAPI() {
         val candidateTemplates = listOf(
             "/search/{query}",
             "/?s={query}",
-            "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-            "/search?q={query}",
-            "/search?wd={query}",
-            "/search?keyword={query}",
-            "/search/{query}.html"
+            "/search?q={query}"
         ).distinct()
 
         for (template in candidateTemplates) {

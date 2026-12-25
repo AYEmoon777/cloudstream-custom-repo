@@ -31,7 +31,7 @@ import javax.crypto.spec.SecretKeySpec
  * Auto-generated CloudStream 3 MainAPI Provider (Zero-CAPTCHA Search + 7-Stage Playback Resolver)
  * Target: https://missav.ws
  * CMS Fingerprint: 通用视频站
- * Strategy: WebView Chromium 极速渲染提取
+ * Strategy: HTML 源码 + WebViewResolver 嗅探兜底
  * Author: AYEmoon777
  */
 class MissAVProvider : MainAPI() {
@@ -49,7 +49,7 @@ class MissAVProvider : MainAPI() {
     )
 
     @Volatile
-    private var gateCookie: String = "user_uuid=8f6913eb-459e-4623-9c9b-a3c9c7e37fa2"
+    private var gateCookie: String = ""
 
     @Volatile
     private var cachedPlayerList: JSONObject? = null
@@ -343,7 +343,7 @@ class MissAVProvider : MainAPI() {
     ).filter { it.isNotBlank() }.distinct()
 
     private val searchCardSelectors = listOf(
-        "div.thumbnail",
+        "",
         "article, .video-item, .movie-card",
         ".card",
         ".module-search-item",
@@ -441,11 +441,13 @@ class MissAVProvider : MainAPI() {
     )
 
     override val mainPage = mainPageOf(
+        "/dm265/en" to "首页精选",
         "/dm24/en/english-subtitle" to "English subtitle",
         "/dm817/en/uncensored-leak" to "Uncensored leak",
         "/en/genres/VR" to "VR",
         "/en/klive" to "Korean Live",
-        "/en/clive" to "Chinese Live"
+        "/en/clive" to "Chinese Live",
+        "/ja/dldss-585" to "日本語"
     )
 
     private fun extractCardsFromDocument(
@@ -600,7 +602,7 @@ class MissAVProvider : MainAPI() {
     }
 
     private fun buildDetailUrlFromPattern(vodId: String, patternOverride: String? = null): String {
-        val pattern = patternOverride?.takeIf { it.isNotBlank() } ?: "/watch/{id}.html"
+        val pattern = patternOverride?.takeIf { it.isNotBlank() } ?: "/{id}"
         val replaced = when {
             pattern.contains("{id}") -> pattern.replace("{id}", vodId)
             pattern.contains("{code}") -> pattern.replace("{code}", vodId)
@@ -670,11 +672,11 @@ class MissAVProvider : MainAPI() {
         } else {
             rawTitle
         }
-        val hasCustomDetailPattern = !"/watch/{id}.html".equals("/index.php/vod/detail/id/{id}.html", ignoreCase = true)
+        val hasCustomDetailPattern = !"/{id}".equals("/index.php/vod/detail/id/{id}.html", ignoreCase = true)
         val preferCodeAsId = codeField.isNotBlank() && (
-            "/watch/{id}.html".startsWith("/v/", ignoreCase = true) ||
-                "/watch/{id}.html".contains("{code}", ignoreCase = true) ||
-                "/watch/{id}.html".contains("{slug}", ignoreCase = true) ||
+            "/{id}".startsWith("/v/", ignoreCase = true) ||
+                "/{id}".contains("{code}", ignoreCase = true) ||
+                "/{id}".contains("{slug}", ignoreCase = true) ||
                 "".equals("code", ignoreCase = true) ||
                 "".equals("slug", ignoreCase = true)
             )
@@ -684,9 +686,9 @@ class MissAVProvider : MainAPI() {
             preferCodeAsId -> buildDetailUrlFromPattern(codeField, rootUrlPattern)
             codeField.isNotBlank() && !hasCustomDetailPattern -> fixUrl("/v/$codeField")
             effectiveId.isNotBlank() && (
-                "/watch/{id}.html".contains("{id}") ||
-                    "/watch/{id}.html".contains("{code}") ||
-                    "/watch/{id}.html".contains("{slug}")
+                "/{id}".contains("{id}") ||
+                    "/{id}".contains("{code}") ||
+                    "/{id}".contains("{slug}")
                 ) -> buildDetailUrlFromPattern(effectiveId, rootUrlPattern)
             codeField.isNotBlank() -> fixUrl("/v/$codeField")
             vodId.isNotBlank() -> buildDetailUrlFromPattern(vodId, rootUrlPattern)
@@ -1578,17 +1580,17 @@ class MissAVProvider : MainAPI() {
 
         // Stage 1: Compact, CMS-prioritized GET HTML/JSON search endpoints (strict 8s timeout)
         val candidateTemplates = listOf(
-            "/search/{query}",
+            "/en/search/{query}",
             "/search?q={query}",
-            "/?s={query}",
-            "/search?wd={query}",
             "/search?keyword={query}",
-            "/search/{query}.html",
-            "/search.html?wd={query}"
+            "/search/{query}",
+            "/?s={query}",
+            "/index.php/vod/search.html?wd={query}",
+            "/vodsearch/{query}-------------.html"
         ).distinct()
 
         for (template in candidateTemplates) {
-            if ("GET" == "POST" && template == "/search/{query}") continue
+            if ("GET" == "POST" && template == "/en/search/{query}") continue
             try {
                 val searchUrl = buildSearchUrl(template, trimmed)
                 val page = safeGet(searchUrl, timeout = 8L)

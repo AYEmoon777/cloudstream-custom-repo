@@ -36,11 +36,11 @@ import javax.crypto.spec.SecretKeySpec
  */
 class JustAMomentProvider : MainAPI() {
     override var mainUrl = "https://javfc2.xyz"
-    override var name = "Just a moment..."
+    override var name = "https://javfc2.xyz"
     override var lang = "en"
     override val hasMainPage = true
     override val hasQuickSearch = true
-    override val supportedTypes = setOf(TvType.Movie, TvType.TvSeries)
+    override val supportedTypes = setOf(TvType.Movie, TvType.Others, TvType.Live, TvType.TvSeries)
 
     private data class PageResult(
         val url: String,
@@ -1576,11 +1576,11 @@ class JustAMomentProvider : MainAPI() {
         val candidateTemplates = listOf(
             "/search?keyword={query}",
             "/search?q={query}",
-            "/?s={query}",
             "/search/{query}",
-            "/search?wd={query}",
-            "/search/{query}.html",
-            "/search.html?wd={query}"
+            "/?s={query}",
+            "/index.php/vod/search.html?wd={query}",
+            "/vodsearch/{query}-------------.html",
+            "/search/{query}-------------.html"
         ).distinct()
 
         for (template in candidateTemplates) {

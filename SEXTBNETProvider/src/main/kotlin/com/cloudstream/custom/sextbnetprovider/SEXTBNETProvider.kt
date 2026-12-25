@@ -1583,11 +1583,11 @@ class SEXTBNETProvider : MainAPI() {
         val candidateTemplates = listOf(
             "/search/{query}",
             "/?s={query}",
-            "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-            "/ajax/search",
-            "/api/search",
             "/search?q={query}",
-            "/search?keyword={query}"
+            "/search?wd={query}",
+            "/search?keyword={query}",
+            "/search/{query}.html",
+            "/search.html?wd={query}"
         ).distinct()
 
         for (template in candidateTemplates) {

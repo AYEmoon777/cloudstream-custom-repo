@@ -1319,7 +1319,7 @@ class JavctNetProvider : MainAPI() {
                 }
                 if (isJsonEndpoint) {
                     val isCustom = normalizedCustom != null && endpoint == normalizedCustom
-                    val primaryParam = if (isCustom && "wd".isNotBlank()) "wd" else "q"
+                    val primaryParam = if (isCustom && "q".isNotBlank()) "q" else "q"
                     val paramCandidates = linkedSetOf(primaryParam, "q", "keyword", "wd").take(2)
                     var gotValidJson = false
                     for (paramKey in paramCandidates) {
@@ -1362,7 +1362,7 @@ class JavctNetProvider : MainAPI() {
                     "searchword" to rawQuery,
                     "keyword" to rawQuery,
                     "q" to rawQuery,
-                    "wd" to rawQuery
+                    "q" to rawQuery
                 )
                 var response = app.post(
                     endpoint,
@@ -1575,21 +1575,29 @@ class JavctNetProvider : MainAPI() {
         // Stage 0b: Fast CAPTCHA-free JSON APIs first for MacCMS / GET JSON-verified sites
         // HTML/POST-first site; MacCMS JSON APIs run as fallback below.
 
-        
+        // Priority 0c: Extraction detected a POST search form or JS AJAX live-search endpoint
+        val primaryPostHits = tryPostSearch(trimmed, "/ajax/search")
+        if (primaryPostHits.isNotEmpty()) {
+            // Dedicated verified JSON search endpoints (e.g. Meilisearch /ajax/search) match multi-language titles, actors & tags server-side
+            if (true || primaryPostHits.any { matchesQuery(it.name, trimmed) || matchesQuery(it.url, trimmed) }) {
+                return primaryPostHits
+            }
+            if (fallbackResults.isEmpty()) fallbackResults = primaryPostHits
+        }
 
         // Stage 1: Compact, CMS-prioritized GET HTML/JSON search endpoints (strict 8s timeout)
         val candidateTemplates = listOf(
-            "/search/{query}",
-            "/search?q={query}",
             "/ajax/search",
-            "/api/search",
-            "/search?wd={query}",
+            "/search?q={query}",
             "/search?keyword={query}",
-            "/search/{query}.html"
+            "/search/{query}",
+            "/?s={query}",
+            "/index.php/vod/search.html?wd={query}",
+            "/vodsearch/{query}-------------.html"
         ).distinct()
 
         for (template in candidateTemplates) {
-            if ("GET" == "POST" && template == "/search/{query}") continue
+            if ("POST" == "POST" && template == "/ajax/search") continue
             try {
                 val searchUrl = buildSearchUrl(template, trimmed)
                 val page = safeGet(searchUrl, timeout = 8L)
@@ -1623,18 +1631,7 @@ class JavctNetProvider : MainAPI() {
         }
 
         // Stage 2: MacCMS Suggest + JSON API fallback (if not already probed in Stage 0)
-        val suggestHits = trySearchMacCmsSuggest(encoded)
-        if (suggestHits.isNotEmpty()) {
-            val ranked = rankSearchResults(suggestHits, trimmed)
-            if (ranked.any { matchesQuery(it.name, trimmed) || matchesQuery(it.url, trimmed) }) return ranked
-            if (fallbackResults.isEmpty()) fallbackResults = ranked
-        }
-        val jsonHits = trySearchMacCmsJson(encoded)
-        if (jsonHits.isNotEmpty()) {
-            val ranked = rankSearchResults(jsonHits, trimmed)
-            if (ranked.any { matchesQuery(it.name, trimmed) || matchesQuery(it.url, trimmed) }) return ranked
-            if (fallbackResults.isEmpty()) fallbackResults = ranked
-        }
+        // MacCMS JSON APIs already checked in Stage 0.
 
         // Stage 3: WordPress REST API search fallback
         val wpHits = trySearchWordPressJson(encoded)
@@ -1645,11 +1642,7 @@ class JavctNetProvider : MainAPI() {
         }
 
         // Stage 4: POST form search fallback
-        val postHits = tryPostSearch(trimmed)
-        if (postHits.isNotEmpty()) {
-            if (postHits.any { matchesQuery(it.name, trimmed) || matchesQuery(it.url, trimmed) }) return postHits
-            if (fallbackResults.isEmpty()) fallbackResults = postHits
-        }
+        // POST search already attempted in Priority 0c.
 
         // Stage 5: Zero-CAPTCHA Direct Pinyin/Slug Detail Resolution + RSS Feed Search
         if (primarySearchMode != "slug-direct" && (fallbackResults.isEmpty() || captchaHit)) {

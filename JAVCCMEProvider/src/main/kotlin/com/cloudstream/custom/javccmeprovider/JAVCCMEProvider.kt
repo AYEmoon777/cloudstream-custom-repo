@@ -1577,17 +1577,17 @@ class JAVCCMEProvider : MainAPI() {
 
         // Stage 1: Compact, CMS-prioritized GET HTML/JSON search endpoints (strict 8s timeout)
         val candidateTemplates = listOf(
+            "/search/{query}.html",
+            "/search?q={query}",
+            "/search?keyword={query}",
             "/search/{query}",
             "/?s={query}",
-            "/wp-json/wp/v2/posts?search={query}&per_page=20&_embed=1",
-            "/ajax/search",
-            "/api/search",
-            "/search?q={query}",
-            "/search?wd={query}"
+            "/index.php/vod/search.html?wd={query}",
+            "/vodsearch/{query}-------------.html"
         ).distinct()
 
         for (template in candidateTemplates) {
-            if ("GET" == "POST" && template == "/search/{query}") continue
+            if ("GET" == "POST" && template == "/search/{query}.html") continue
             try {
                 val searchUrl = buildSearchUrl(template, trimmed)
                 val page = safeGet(searchUrl, timeout = 8L)
