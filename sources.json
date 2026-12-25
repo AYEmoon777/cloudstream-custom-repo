@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T10:05:12.023Z",
+  "generatedAt": "2026-12-25T10:12:37.052Z",
   "repository": {
     "name": "海外/成人库",
     "description": "按独立分类隔离管理的海外/成人站点仓库",
@@ -940,76 +940,6 @@
       },
       "verifiedPlayable": true,
       "playbackSummary": "实测可播 (2 条正片 / 2 条线路) · 最佳：WebView Resource 监控 · 内置浏览器已捕获（直连测速受限 HTTP 403，可点「预览试播」播放）"
-    },
-    {
-      "name": "剧圈圈在线",
-      "internalName": "JqqzxProvider",
-      "mainUrl": "https://www.jqqzx.one",
-      "language": "zh",
-      "cmsType": "MacCMS / 苹果CMS",
-      "tvTypes": [
-        "Movie",
-        "TvSeries",
-        "Anime"
-      ],
-      "searchUrlTemplate": "/index.php/ajax/suggest?mid=1&wd={query}&limit=20",
-      "categories": [
-        {
-          "name": "电影dianying",
-          "path": "/type/dianying.html",
-          "tvType": "Movie"
-        },
-        {
-          "name": "剧集juji",
-          "path": "/type/juji.html",
-          "tvType": "TvSeries"
-        },
-        {
-          "name": "综艺zongyi",
-          "path": "/type/zongyi.html",
-          "tvType": "TvSeries"
-        },
-        {
-          "name": "动漫dongman",
-          "path": "/type/dongman.html",
-          "tvType": "Anime"
-        },
-        {
-          "name": "正片 战争迷雾",
-          "path": "/vod/68148.html",
-          "tvType": "Movie"
-        }
-      ],
-      "selectors": {
-        "listItem": ".module-item",
-        "title": ".module-poster-item-title, .module-card-item-title, a[title]",
-        "link": "a[href]",
-        "poster": "img",
-        "posterAttr": "data-original",
-        "badge": ".module-item-note",
-        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
-        "playerIframe": "iframe[src], video source[src]"
-      },
-      "streamHints": {
-        "hasM3u8": false,
-        "hasMp4": false,
-        "iframeHosts": [],
-        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
-      },
-      "searchTemplateLocked": true,
-      "extractionStrategy": "HTML 源码 DOM 选择器提取",
-      "searchConfig": {
-        "method": "GET",
-        "responseType": "json",
-        "verified": true,
-        "detailUrlPattern": "/vod/{id}.html",
-        "verifiedQuery": "新聊斋",
-        "verifiedCount": 1,
-        "mode": "standard",
-        "fallbackTemplates": []
-      },
-      "verifiedPlayable": false,
-      "playbackSummary": "未能在静态或抓流模式中捕获到有效视频流（可能需手动在内置浏览器登录/过人机验证）"
     }
   ]
 }
