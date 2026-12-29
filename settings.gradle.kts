@@ -1,6 +1,6 @@
 rootProject.name = "CloudstreamPlugins"
 
-val activeModules = setOf("JavctNetProvider", "JAVCCMEProvider", "SEXTBNETProvider", "JustAMomentProvider", "JavsagaProvider", "JavGGProvider", "MissAVProvider", "JqqzxProvider", "KanavProvider")
+val activeModules = setOf("JavctNetProvider", "JAVCCMEProvider", "SEXTBNETProvider", "JustAMomentProvider", "JavsagaProvider", "JavGGProvider", "MissAVProvider", "JqqzxProvider", "KanavProvider", "KankanyaProvider", "PikPakDriveProvider", "JAVIDEOProvider", "HORNYJAVProvider", "DdysProvider")
 val onlyModules = providers.gradleProperty("onlyModules").orNull
     ?.split(",")
     ?.map { it.trim() }

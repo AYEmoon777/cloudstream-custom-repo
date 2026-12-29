@@ -2,15 +2,20 @@
   "schemaVersion": 1,
   "rootHash": "5e89b59d5d909b455f1f78af131ccf4f7fd52581dd1cbe4411162395cfeee1a2",
   "modules": {
-    "JavctNetProvider": "50621c0875ee2c2baa4dc7da0a94f789ddbcdf017dab30643127def61ad62f4b",
-    "JAVCCMEProvider": "6ea4bd776eef6e30ce2eca545fb56e4247ce9fd143246becb1823e7ae15bb310",
-    "SEXTBNETProvider": "695f99068a07d84d116163d4ddd31b8c53474138682b63c2c2e48d356d083d9a",
-    "JustAMomentProvider": "1401840d7b3aaadd2e85cbf3814325d9d66c746ce4fcc940e8fe74d0d33f6601",
-    "JavsagaProvider": "91a6e139af5cec9604ba0b50a7a73c75fa60da2a53f438e04e26ca8abb40fda4",
-    "JavGGProvider": "c929891edde9b37b3b9e37d150d8a764da8d4e507c078bee902fb75169633932",
-    "MissAVProvider": "94ddd5fa000eff4a5bbe73763619e4b870b72fc49f044146ce961658170d20ed",
-    "JqqzxProvider": "7e3d0b353ab89a81ec44c1b61e18d06c89e6d40fa69ec9e97c4f274601afeac2",
-    "KanavProvider": "674a61ca2bbe7712374535cb9ef8c5d89f26a0341b3fae668d107100545c34d6"
+    "JavctNetProvider": "2d21047ec32ce0f3edec92e3d3d3b1fc6e4200c2f917cd9bfbb0d4c0896a5c03",
+    "JAVCCMEProvider": "b99049553e96288167ee57419fbfc152d31bafa53bea70a2ac4bf16412f50984",
+    "SEXTBNETProvider": "907c3216ef26e70086cf7c7a9bdf523ea3b9f2aed82d12b307ab7bd8be286481",
+    "JustAMomentProvider": "157305cc651e426732c3396bfc23f6ab8d3e206799bbd998d3a28b39aa6cfa79",
+    "JavsagaProvider": "cd37c3b0dca1a47b523fbbf96e8b872deb33736b6d9a48e5c2e0bf20ffc3b52b",
+    "JavGGProvider": "05a45c19a0370b81e01c9ca65be6f6b9897cb3bcb65b3cad3817f1e09c2edc72",
+    "MissAVProvider": "ff6fc6c6a13ac196da34789e4819ca9d7bd8d88e8891069519dd14d339921f02",
+    "JqqzxProvider": "e3c8c4c93fc05db272e807a6ea5f4c3c01caf20e753271053214e4fe49045100",
+    "KanavProvider": "5ec2ced3ed821bb50b76e7f0f2ff645805035055c173e6e28e9a9498dd23ff54",
+    "KankanyaProvider": "b1c634640dcebe87438a89b4e4c8a99de690b1e4f745db9ea52b2c914942322d",
+    "PikPakDriveProvider": "59bfc8aac931f582c2ee6eeb92685fba28da2c98c773ca23900438abba505c1f",
+    "JAVIDEOProvider": "059ff0de5a6185e7d30134d667f273c2c200d6f96db1b2418ef8961ebafffa51",
+    "HORNYJAVProvider": "b0775f014133cbcab811de7238d165488723c25cfdd2db0c7656031cb1dfc9bc",
+    "DdysProvider": "f9c6faa815fab2e238fbae5dc76c9cbf6adb196ba302be2eab1e0e644014f192"
   },
-  "syncHash": "2c14ced248e1ccd9e5abe18e1a08834a5311515207a1af110644b6a50ff60bcc"
+  "syncHash": "efcc2a9795f96181b8d21db83c7948542a758bf35850afefa7e99d7892bf1f34"
 }

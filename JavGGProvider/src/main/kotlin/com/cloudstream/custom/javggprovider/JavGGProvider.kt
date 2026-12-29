@@ -49,7 +49,7 @@ class JavGGProvider : MainAPI() {
     )
 
     @Volatile
-    private var gateCookie: String = "_ga=GA1.1.841330571.1798029999"
+    private var gateCookie: String = ""
 
     @Volatile
     private var cachedPlayerList: JSONObject? = null
@@ -436,7 +436,7 @@ class JavGGProvider : MainAPI() {
     )
 
     private val adOrPreviewStreamRegex = Regex(
-        """(?:https?://(?:sample|preview|trailer|ads?)\.|preroll|pre-roll|midroll|postroll|vast|vpaid|adbreak|adserver|popunder|commercial|bumper|teaser|sample[-_]?(?:video|clip|mhb)|preview[-_]?video|short[-_]?clip|litevideo|freepv|/(?:ads?|promo|samples?|previews?|trailers?|litevideo|freepv|dmc|short|teaser|clips?)/|[_-](?:preview|trailer|sample|ad|promo)\.(?:mp4|m3u8|webm|ts)(?:[?#]|$)|[?&](?:ad|preroll|preview|trailer|sample)=1)""",
+        """(?:https?://(?:sample|preview|trailer|ads?)\.|(?:^|[./])(?:(?:tencc|cc|awscc)\d*\.(?:dmm\.co\.jp|r18\.com)|dmm\.co\.jp/(?:pv|litevideo|freepv)/|sample\.mgstage\.com|prestige-av\.com/sample)|preroll|pre-roll|midroll|postroll|vast|vpaid|adbreak|adserver|popunder|commercial|bumper|teaser|sample[-_]?(?:video|clip|mhb)|preview[-_]?video|short[-_]?clip|litevideo|freepv|/(?:ads?|promo|samples?|previews?|trailers?|litevideo|freepv|pv|dmc|short|teaser|demo|clips?)/|_(?:sm|dm|mhb|dmb)_(?:w|s)\.(?:mp4|m3u8)(?:[?#]|$)|[_-](?:preview|trailer|sample|teaser|demo|ad|promo)\.(?:mp4|m3u8|webm|ts)(?:[?#]|$)|[?&](?:ad|preroll|preview|trailer|sample)=1)""",
         RegexOption.IGNORE_CASE
     )
 

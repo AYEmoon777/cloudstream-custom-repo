@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T17:52:57.961Z",
+  "generatedAt": "2026-12-29T06:34:56.426Z",
   "repository": {
-    "name": "海外/成人库",
-    "description": "按独立分类隔离管理的海外/成人站点仓库",
+    "name": "我的云流自建影视仓库",
+    "description": "通过云流源工坊自动提取并生成的自定义视频站点仓库",
     "author": "AYEmoon777"
   },
   "sources": [
@@ -16,7 +16,7 @@
       "tvTypes": [
         "Others"
       ],
-      "searchUrlTemplate": "/ajax/search",
+      "searchUrlTemplate": "/search/{query}",
       "categories": [
         {
           "name": "Latest Update",
@@ -68,15 +68,21 @@
       "searchTemplateLocked": true,
       "extractionStrategy": "HTML 源码 DOM 选择器提取",
       "searchConfig": {
-        "method": "POST",
-        "responseType": "json",
+        "method": "GET",
+        "responseType": "html",
         "verified": true,
-        "verifiedQuery": "ltx",
-        "verifiedCount": 10,
+        "verifiedQuery": "CRPD-357-RM",
+        "verifiedCount": 2,
         "detailUrlPattern": "/v/{id}",
-        "fallbackTemplates": [],
-        "mode": "standard",
-        "paramName": "q"
+        "fallbackTemplates": [
+          "/?s={query}",
+          "/search?q={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}.html",
+          "/search.html?wd={query}"
+        ],
+        "mode": "standard"
       },
       "dynamicPlayer": {
         "endpoint": "/ajax/player",
@@ -93,10 +99,13 @@
         "nextTokenField": "next_pt",
         "nextKeyField": "next_pk",
         "serverButtonSelector": ".switch-source[data-source]",
+        "sourceScriptUrls": [
+          "https://javct.net/js/main.js?v=20261102.02"
+        ],
         "sourceMode": "inline"
       },
       "verifiedPlayable": true,
-      "playbackSummary": "实测可播 (1 条正片 / 1 条线路) · 最佳：FL · 720p · 可播 · 时长 2:01:21 · 728 分片 · MPEG-TS (0x47) 标准分片"
+      "playbackSummary": "测速校验完成：1 条可用正片 / 共 1 条 · 最快直链 5.03s"
     },
     {
       "name": "JAVCC.ME",
@@ -424,7 +433,6 @@
         "verifiedCount": 24,
         "detailUrlPattern": "/watch/{id}.html",
         "fallbackTemplates": [],
-        "autoCookie": "UGVyc2lzdFN0b3JhZ2U=%7B%7D",
         "mode": "standard"
       },
       "verifiedPlayable": true,
@@ -850,13 +858,12 @@
         "method": "GET",
         "responseType": "html",
         "verified": true,
+        "listItemSelector": ".result-item",
         "verifiedQuery": "FNS-288",
         "verifiedCount": 2,
-        "listItemSelector": ".result-item",
-        "autoCookie": "_ga=GA1.1.841330571.1798029999",
-        "mode": "standard",
+        "detailUrlPattern": "/jav/{id}",
         "fallbackTemplates": [],
-        "detailUrlPattern": "/jav/{id}"
+        "mode": "standard"
       },
       "verifiedPlayable": true,
       "playbackSummary": "实测可播 (2 条正片 / 5 条线路) · 最佳：WebView Resource 监控 · 720p · 可播 · 时长 2:40:34 · 1927 分片 · MPEG-TS (0x47) · 伪装 MIME (image/png)"
@@ -934,8 +941,8 @@
         "verified": true,
         "verifiedQuery": "girl",
         "verifiedCount": 1,
-        "fallbackTemplates": [],
         "detailUrlPattern": "/{id}",
+        "fallbackTemplates": [],
         "mode": "standard"
       },
       "verifiedPlayable": true,
@@ -1002,17 +1009,17 @@
         "method": "GET",
         "responseType": "json",
         "verified": true,
-        "detailUrlPattern": "/vod/{id}.html",
         "verifiedQuery": "复仇者联盟",
         "verifiedCount": 6,
-        "mode": "standard",
-        "fallbackTemplates": []
+        "detailUrlPattern": "/vod/{id}.html",
+        "fallbackTemplates": [],
+        "mode": "standard"
       },
       "verifiedPlayable": true,
       "playbackSummary": "内置浏览器实时捕获 1 条候选流（正在校验真实可播性与延迟）"
     },
     {
-      "name": "无码AV/日本AV线看",
+      "name": "kanav.ad",
       "internalName": "KanavProvider",
       "mainUrl": "https://kanav.ad",
       "language": "zh",
@@ -1124,8 +1131,6 @@
         "verifiedQuery": "110226-001",
         "verifiedCount": 1,
         "detailUrlPattern": "/vod/{id}.html",
-        "autoCookie": "UGVyc2lzdFN0b3JhZ2U=%7B%7D",
-        "mode": "standard",
         "fallbackTemplates": [
           "/api.php/provide/vod/?ac=detail&wd={query}",
           "/vodsearch/{query}-------------.html",
@@ -1133,10 +1138,476 @@
           "/vodsearch/{query}------------.html",
           "/index.php/vod/search.html?wd={query}",
           "/index.php/vod/search/wd/{query}.html"
+        ],
+        "mode": "standard"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (3 条正片 / 6 条线路) · 最佳：WebView Hls.js 劫持 · 可播 · 时长 1:01:23 · 1227 分片 · MPEG-TS (0x47) 标准分片"
+    },
+    {
+      "name": "蛋蛋鸭",
+      "internalName": "KankanyaProvider",
+      "mainUrl": "https://www.kankanya.pro",
+      "language": "zh",
+      "cmsType": "MacCMS / 苹果CMS",
+      "tvTypes": [
+        "Movie",
+        "Anime",
+        "TvSeries"
+      ],
+      "searchUrlTemplate": "/search/{query}-------------.html",
+      "categories": [
+        {
+          "name": "电影",
+          "path": "/type/1.html",
+          "tvType": "Movie"
+        },
+        {
+          "name": "剧集",
+          "path": "/type/2.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "综艺",
+          "path": "/type/3.html",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "动漫",
+          "path": "/type/4.html",
+          "tvType": "Anime"
+        },
+        {
+          "name": "热榜RANKING",
+          "path": "/label/hot.html",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": ".module-item",
+        "title": ".module-poster-item-title, .module-card-item-title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-original",
+        "badge": ".module-item-note",
+        "episodeItem": ".module-play-list-link, .stui-content__playlist a, .myui-content__list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": false,
+        "hasMp4": false,
+        "iframeHosts": [],
+        "playerPattern": "播放页五级自动解析（player_aaaa / <video> / .m3u8 / iframe / WebView）"
+      },
+      "searchTemplateLocked": true,
+      "extractionStrategy": "HTML 源码 DOM 选择器提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "paramName": "wd",
+        "listItemSelector": ".module-card-item",
+        "verifiedQuery": "学生会也有洞",
+        "verifiedCount": 1,
+        "detailUrlPattern": "/detail/{id}.html",
+        "fallbackTemplates": [],
+        "mode": "standard"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "内置浏览器实时捕获 1 条候选流（正在校验真实可播性与延迟）"
+    },
+    {
+      "name": "PikPak Drive",
+      "internalName": "PikPakDriveProvider",
+      "mainUrl": "https://mypikpak.com",
+      "language": "en",
+      "cmsType": "SPA / 前端数据目录页",
+      "tvTypes": [
+        "Others"
+      ],
+      "searchUrlTemplate": "/s/VP58rbkmBRWjmc9pVJwHVb-Ao2/AAAC2GQearV-WRoXbsP3GX7So2_VP5",
+      "categories": [
+        {
+          "name": "最新更新",
+          "path": "/",
+          "tvType": "Movie"
+        }
+      ],
+      "selectors": {
+        "listItem": "article, .video-item, .movie-card",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "实测可播 (browser-network-sniff)"
+      },
+      "homePageUrl": "https://mypikpak.com/s/VP58rbkmBRWjmc9pVJwHVb-Ao2/AAAC2GQearV-WRoXbsP3GX7So2_VP5",
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
+      "extractionStrategy": "WebView Chromium 极速渲染提取",
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "json",
+        "verified": true,
+        "verifiedQuery": "CAWB-060",
+        "verifiedCount": 1,
+        "fallbackTemplates": [
+          "/s/VP58rbkmBRWjmc9pVJwHVb-Ao2/AAAC2GQearV-WRoXbsP3GX7So2_VP5"
         ]
       },
       "verifiedPlayable": true,
-      "playbackSummary": "实测可播 (3 条正片 / 6 条线路) · 最佳：Android WebView 后台抓流 · 可播 · 时长 1:00:26 · 475 分片 · MPEG-TS (0x47) 标准分片"
+      "playbackSummary": "已保留 6 条内置浏览器捕获正片（直连测速受限，可直接点「预览试播」播放）"
+    },
+    {
+      "name": "JAVIDEO",
+      "internalName": "JAVIDEOProvider",
+      "mainUrl": "https://javideo.net",
+      "language": "ja",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Others"
+      ],
+      "searchUrlTemplate": "/search/{query}",
+      "categories": [
+        {
+          "name": "モザあり",
+          "path": "/censored",
+          "tvType": "Others"
+        },
+        {
+          "name": "無修正エロ",
+          "path": "/uncensored",
+          "tvType": "Others"
+        },
+        {
+          "name": "単体作品",
+          "path": "/genre/solowork",
+          "tvType": "Others"
+        },
+        {
+          "name": "ハイビジョン",
+          "path": "/genre/high-quality",
+          "tvType": "Others"
+        },
+        {
+          "name": "中出し",
+          "path": "/genre/creampie",
+          "tvType": "Others"
+        },
+        {
+          "name": "独占配信",
+          "path": "/genre/exclusive",
+          "tvType": "Others"
+        },
+        {
+          "name": "素人",
+          "path": "/genre/amateur",
+          "tvType": "Others"
+        },
+        {
+          "name": "手コキ",
+          "path": "/genre/handjob",
+          "tvType": "Others"
+        },
+        {
+          "name": "おもちゃ",
+          "path": "/genre/toy",
+          "tvType": "Others"
+        },
+        {
+          "name": "シックスナイン",
+          "path": "/genre/69",
+          "tvType": "Others"
+        },
+        {
+          "name": "巨乳",
+          "path": "/genre/big-tits",
+          "tvType": "Others"
+        },
+        {
+          "name": "人妻・主婦",
+          "path": "/genre/married-woman",
+          "tvType": "Others"
+        },
+        {
+          "name": "熟女",
+          "path": "/genre/milf",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": ".video-card, .movie-card, .video-item, .movie-item, .media-card, .card",
+        "title": "h3, h4, .title, .name, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-src",
+        "badge": ".duration, .quality, .badge, .meta, .tag",
+        "episodeItem": ".episodios a, .episode-list a, .ep-list a",
+        "playerIframe": "iframe[src], video source[src]"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": true,
+        "iframeHosts": [],
+        "playerPattern": "实测可播 (browser-network-sniff)"
+      },
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "listItemSelector": ".video-card, .movie-card, .video-item, .movie-item, .media-card, .card",
+        "verifiedQuery": "SORA-486",
+        "verifiedCount": 2,
+        "detailUrlPattern": "/{id}",
+        "fallbackTemplates": [],
+        "mode": "standard"
+      },
+      "verifiedPlayable": false,
+      "playbackSummary": "已过滤 1 条广告/短窗，其余 2 条未通过测速（未知非标准分片格式 (image/webp)）"
+    },
+    {
+      "name": "HORNYJAV",
+      "internalName": "HORNYJAVProvider",
+      "mainUrl": "https://hornyjav.com",
+      "language": "en",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Movie",
+        "TvSeries"
+      ],
+      "searchUrlTemplate": "/?s={query}",
+      "categories": [
+        {
+          "name": "Censored",
+          "path": "/category/censored/",
+          "tvType": "Others"
+        },
+        {
+          "name": "English Subtitle",
+          "path": "/category/english-subtitle/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Category",
+          "path": "/category/",
+          "tvType": "Others"
+        },
+        {
+          "name": "Reducing Mosaic",
+          "path": "/category/reducing-mosaic/",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": "article.loop-video",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "data-src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": false,
+        "iframeHosts": [
+          "t.dtscout.com",
+          "pxdrop.lijit.com"
+        ],
+        "playerPattern": "实测可播 (rocket-lazyload-b64 + reversed-b64-xor-servers + cryptojs-json-aes)"
+      },
+      "searchTemplateLocked": true,
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "paramName": "s",
+        "listItemSelector": ".thumb-block",
+        "verifiedQuery": "Maria Nagai",
+        "verifiedCount": 20,
+        "detailUrlPattern": "/{id}",
+        "fallbackTemplates": [
+          "/search/{query}",
+          "/search?q={query}",
+          "/search?wd={query}",
+          "/search?keyword={query}",
+          "/search/{query}.html",
+          "/search.html?wd={query}"
+        ],
+        "mode": "standard"
+      },
+      "verifiedPlayable": false,
+      "playbackSummary": "其余 1 条未通过测速（未知非标准分片格式 (image/webp)）"
+    },
+    {
+      "name": "低端影视",
+      "internalName": "DdysProvider",
+      "mainUrl": "https://ddys.one",
+      "language": "zh",
+      "cmsType": "通用视频站",
+      "tvTypes": [
+        "Movie",
+        "TvSeries",
+        "Anime",
+        "AsianDrama",
+        "Documentary",
+        "Cartoon"
+      ],
+      "searchUrlTemplate": "/?s={query}",
+      "categories": [
+        {
+          "name": "欧美剧",
+          "path": "/category/drama/western-drama/",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "日剧",
+          "path": "/category/drama/jp-drama/",
+          "tvType": "AsianDrama"
+        },
+        {
+          "name": "韩剧",
+          "path": "/category/drama/kr-drama/",
+          "tvType": "AsianDrama"
+        },
+        {
+          "name": "华语剧",
+          "path": "/category/drama/cn-drama/",
+          "tvType": "AsianDrama"
+        },
+        {
+          "name": "其他地区",
+          "path": "/category/drama/other/",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "欧美电影",
+          "path": "/category/movie/western-movie/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "日韩电影",
+          "path": "/category/movie/asian-movie/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "华语电影",
+          "path": "/category/movie/chinese-movie/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "动画",
+          "path": "/category/anime/",
+          "tvType": "Cartoon"
+        },
+        {
+          "name": "纪录片",
+          "path": "/category/documentary/",
+          "tvType": "Documentary"
+        },
+        {
+          "name": "综艺",
+          "path": "/category/variety/",
+          "tvType": "TvSeries"
+        },
+        {
+          "name": "动作",
+          "path": "/tag/action/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "喜剧",
+          "path": "/tag/comedy/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "爱情",
+          "path": "/tag/romance/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "科幻",
+          "path": "/tag/sci-fi/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "犯罪",
+          "path": "/tag/crime/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "悬疑",
+          "path": "/tag/mystery/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "恐怖",
+          "path": "/tag/horror/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "新番",
+          "path": "/category/anime/new-bangumi/",
+          "tvType": "Anime"
+        },
+        {
+          "name": "电影",
+          "path": "/category/movie/",
+          "tvType": "Movie"
+        },
+        {
+          "name": "热映中",
+          "path": "/category/airing/",
+          "tvType": "Others"
+        },
+        {
+          "name": "站长推荐",
+          "path": "/tag/recommend/",
+          "tvType": "Others"
+        }
+      ],
+      "selectors": {
+        "listItem": "article.post-box",
+        "title": "h3, h2, .title, a[title]",
+        "link": "a[href]",
+        "poster": "img",
+        "posterAttr": "src",
+        "badge": ".badge, .quality, .note",
+        "episodeItem": ".episode-list a, .module-play-list a, ul.episodes li a",
+        "playerIframe": "iframe[src*=\"player\"], iframe[src*=\"embed\"], video source"
+      },
+      "streamHints": {
+        "hasM3u8": true,
+        "hasMp4": false,
+        "iframeHosts": [],
+        "playerPattern": "实测可播 (browser-network-sniff)"
+      },
+      "searchTemplateLocked": true,
+      "requiresWebView": true,
+      "searchConfig": {
+        "method": "GET",
+        "responseType": "html",
+        "verified": true,
+        "paramName": "s",
+        "listItemSelector": "article.post-box",
+        "verifiedQuery": "神之珠",
+        "verifiedCount": 1,
+        "fallbackTemplates": [],
+        "mode": "standard"
+      },
+      "verifiedPlayable": true,
+      "playbackSummary": "实测可播 (4 条正片 / 6 条线路) · 最佳：全帧文档钩子抓流 · 1080p · 可播 · 时长 1:12:36 · 1452 分片 · MPEG-TS (0x47) 标准分片"
     }
   ]
 }

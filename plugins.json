@@ -12,7 +12,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "JavctNetProvider",
     "description": "Free JAV online, Download JAV, JAV DVD online, Stream JAV Online Full High Quality always updated daily.",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JavctNetProvider.cs3",
@@ -31,7 +31,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "JAVCCMEProvider",
     "description": "Watch JAV Online Streaming NEW JAV Censored,เย็ดญี่ปุ่น, JAV Uncensored, JAV Idol, JAV Hentai, Jav Streaming, JAV Porn, Japanese Porn Star every day, JAV Japan XXx AV HD Japanese S",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JAVCCMEProvider.cs3",
@@ -50,7 +50,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "SEXTBNETProvider",
     "description": "The Best Free JAV online, JAV DVD online, Stream JAV Online High Quality always updated daily.",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/SEXTBNETProvider.cs3",
@@ -70,7 +70,7 @@
       "Others",
       "Live"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "JustAMomentProvider",
     "description": "Just a moment... 自动提取影视源配置",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JustAMomentProvider.cs3",
@@ -89,7 +89,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "JavsagaProvider",
     "description": "Watch Free HD JAV Streaming Online, The Best Japanese Porn Videos Tube. Uncensored JAV, Censored JAV, Decensored JAV, English Subtitles JAV, High Quality Exclusive JAV Full Movies.",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JavsagaProvider.cs3",
@@ -108,7 +108,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "JavGGProvider",
     "description": "Watch the latest free JAV videos in HD. Uncensored Japanese porn, English subtitles, and new releases daily on JavGG.net. Fast streaming!",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JavGGProvider.cs3",
@@ -127,7 +127,7 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 3,
+    "version": 4,
     "internalName": "MissAVProvider",
     "description": "One day, a friend asked me to go look for a couple making out on the train. The next day, I boarded the train, half-skeptical, but there really was a woman",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/MissAVProvider.cs3",
@@ -148,7 +148,7 @@
       "TvSeries",
       "Anime"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "JqqzxProvider",
     "description": "剧圈圈（jqqzx.com）,在线免费看,每天更新热门剧集、电影,高清无广告蓝光1080P画质在线播放,流畅秒播不卡顿!",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JqqzxProvider.cs3",
@@ -167,10 +167,113 @@
     "tvTypes": [
       "Others"
     ],
-    "version": 1,
+    "version": 2,
     "internalName": "KanavProvider",
     "description": "免费高清 AV 在线看，无需下载，高速播放没有延迟，每日更新，开始播放后不会再有广告，支援任何装置包括手机，电脑及智能电视。",
     "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KanavProvider.cs3",
-    "name": "无码AV/日本AV线看"
+    "name": "kanav.ad"
+  },
+  {
+    "iconUrl": "https://www.kankanya.pro/mxtheme/images/favicon.png",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 18180,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "Anime",
+      "TvSeries"
+    ],
+    "version": 1,
+    "internalName": "KankanyaProvider",
+    "description": "蛋蛋鸭提供最新最快的视频分享数据",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/KankanyaProvider.cs3",
+    "name": "蛋蛋鸭"
+  },
+  {
+    "iconUrl": "https://mypikpak.com/apple-touch-icon.png",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 17300,
+    "status": 1,
+    "language": "en",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Others"
+    ],
+    "version": 1,
+    "internalName": "PikPakDriveProvider",
+    "description": "LTX 无码破解 Share 水卜さくら - MIDA-669 アへ顔キメセク全裸メイド [LTX破解] 柏木ふみか - EBWH-338 穴が足りない集... available for high-speed download on PikPak and streaming across multiple devices.",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/PikPakDriveProvider.cs3",
+    "name": "PikPak Drive"
+  },
+  {
+    "iconUrl": "https://javideo.net/favicon.ico",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 21540,
+    "status": 1,
+    "language": "ja",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Others"
+    ],
+    "version": 1,
+    "internalName": "JAVIDEOProvider",
+    "description": "【JAVIDEO.NET】 話題の最新作や人気の高いエロ動画・アダルトビデオが満載！人気AVメーカーやここでしか見られない独占配信作品などエロ動画・アダルトビデオを高画質・格安でダウンロード販売！話題のVR動画も多数取り揃え！",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/JAVIDEOProvider.cs3",
+    "name": "JAVIDEO"
+  },
+  {
+    "iconUrl": "https://hornyjav.com/wp-content/uploads/2025/02/favicon.png",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 17760,
+    "status": 1,
+    "language": "en",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "TvSeries"
+    ],
+    "version": 1,
+    "internalName": "HORNYJAVProvider",
+    "description": "Free JAV HD and XXX sex videos on the Japanese Porn paradise hornyjav.com:sex and pussy videos to download or to watch on jav streaming. The hottest pornstars and MILFs with Big Ti",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/HORNYJAVProvider.cs3",
+    "name": "HORNYJAV"
+  },
+  {
+    "iconUrl": "https://ddys.one/static/ddrk/apple-touch-icon.png",
+    "apiVersion": 1,
+    "repositoryUrl": "https://github.com/AYEmoon777/cloudstream-custom-repo",
+    "fileSize": 25320,
+    "status": 1,
+    "language": "zh",
+    "authors": [
+      "AYEmoon777"
+    ],
+    "tvTypes": [
+      "Movie",
+      "TvSeries",
+      "Anime",
+      "AsianDrama",
+      "Documentary",
+      "Cartoon"
+    ],
+    "version": 1,
+    "internalName": "DdysProvider",
+    "description": "超清在线视频",
+    "url": "https://raw.githubusercontent.com/AYEmoon777/cloudstream-custom-repo/builds/DdysProvider.cs3",
+    "name": "低端影视"
   }
 ]

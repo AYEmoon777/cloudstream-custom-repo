@@ -36,7 +36,7 @@ import javax.crypto.spec.SecretKeySpec
  */
 class KanavProvider : MainAPI() {
     override var mainUrl = "https://kanav.ad"
-    override var name = "无码AV/日本AV线看"
+    override var name = "kanav.ad"
     override var lang = "zh"
     override val hasMainPage = true
     override val hasQuickSearch = true
@@ -49,7 +49,7 @@ class KanavProvider : MainAPI() {
     )
 
     @Volatile
-    private var gateCookie: String = "UGVyc2lzdFN0b3JhZ2U=%7B%7D"
+    private var gateCookie: String = ""
 
     @Volatile
     private var cachedPlayerList: JSONObject? = null
@@ -436,7 +436,7 @@ class KanavProvider : MainAPI() {
     )
 
     private val adOrPreviewStreamRegex = Regex(
-        """(?:https?://(?:sample|preview|trailer|ads?)\.|preroll|pre-roll|midroll|postroll|vast|vpaid|adbreak|adserver|popunder|commercial|bumper|teaser|sample[-_]?(?:video|clip|mhb)|preview[-_]?video|short[-_]?clip|litevideo|freepv|/(?:ads?|promo|samples?|previews?|trailers?|litevideo|freepv|dmc|short|teaser|clips?)/|[_-](?:preview|trailer|sample|ad|promo)\.(?:mp4|m3u8|webm|ts)(?:[?#]|$)|[?&](?:ad|preroll|preview|trailer|sample)=1)""",
+        """(?:https?://(?:sample|preview|trailer|ads?)\.|(?:^|[./])(?:(?:tencc|cc|awscc)\d*\.(?:dmm\.co\.jp|r18\.com)|dmm\.co\.jp/(?:pv|litevideo|freepv)/|sample\.mgstage\.com|prestige-av\.com/sample)|preroll|pre-roll|midroll|postroll|vast|vpaid|adbreak|adserver|popunder|commercial|bumper|teaser|sample[-_]?(?:video|clip|mhb)|preview[-_]?video|short[-_]?clip|litevideo|freepv|/(?:ads?|promo|samples?|previews?|trailers?|litevideo|freepv|pv|dmc|short|teaser|demo|clips?)/|_(?:sm|dm|mhb|dmb)_(?:w|s)\.(?:mp4|m3u8)(?:[?#]|$)|[_-](?:preview|trailer|sample|teaser|demo|ad|promo)\.(?:mp4|m3u8|webm|ts)(?:[?#]|$)|[?&](?:ad|preroll|preview|trailer|sample)=1)""",
         RegexOption.IGNORE_CASE
     )
 
